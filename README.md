@@ -42,14 +42,23 @@ Two original, ad-free toddler games in one offline web app for Audrey's iPad. No
 
 - No reading needed, no timers, no wrong answers, no text boxes, no links out.
 - Big buttons, drag and tap only, simple chime sounds with no voices.
+- Original background music composed in code. It adds layers as she finishes each step and plays a fanfare at the end.
 - Works in portrait and landscape. Colors are fixed and the page forces a light theme, so iPad dark mode can't change it.
 
 ## Install on the iPad
 
-> [!note] Hosting comes first
-> The app has to be opened once from an https web address so Safari can save it for offline use. It is not online yet.
+> [!note] Hosting
+> The code is in the private GitHub repository kevinrstyles/playroom. GitHub Pages needs two settings changed there (below). After that the address is https://kevinrstyles.github.io/playroom/
 
-1. Open the hosted address in Safari on her iPad.
+### Turn on GitHub Pages
+
+1. On GitHub, open the playroom repository, then **Settings**, **General**, **Change visibility**, and make it public. Pages on a private repository needs a paid GitHub plan.
+2. In **Settings**, **Pages**, set the source to **Deploy from a branch**, branch **main**, folder **/ (root)**, and save.
+3. Wait a minute or two for the address to work.
+
+### Add it to the iPad
+
+1. Open https://kevinrstyles.github.io/playroom/ in Safari on her iPad.
 2. Tap the Share button, then **Add to Home Screen**, then **Add**.
 3. Open it once from the new home-screen icon while on Wi-Fi so it saves itself.
 4. After that it works with no internet.
@@ -63,7 +72,7 @@ Two original, ad-free toddler games in one offline web app for Audrey's iPad. No
 ## Grown-up controls
 
 - Each screen has a faint gear in the top-right corner. Hold it for 2 seconds to open the grown-up panel.
-- The panel turns sound on or off, goes back to the game menu, and resets the vet hearts or clears saved salon photos.
+- The panel turns sound effects and music on or off separately, goes back to the game menu, and resets the vet hearts or clears saved salon photos.
 
 ## Files
 
@@ -79,11 +88,12 @@ All art is drawn in code. Nothing is copied from any App Store game.
 
 ## Changing it later
 
-- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v2`) so the iPad picks up the change the next time it is online.
+- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v3`) and push to the repository, so the iPad picks up the change the next time it is online.
 - Saved hearts and photos live in Safari's storage on the iPad only.
 
 ## Next steps
 
-- [ ] Pick hosting (Vercel or GitHub Pages) and put the folder online 🔼
+- [x] Pick hosting: GitHub Pages ✅ 2026-12-19
+- [ ] Make the playroom repository public and turn on Pages 🔼
 - [ ] Add to Home Screen on Audrey's iPad and open once on Wi-Fi 🔼
 - [ ] Turn on Guided Access 🔽
