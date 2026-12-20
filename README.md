@@ -8,7 +8,7 @@ aliases: [Audrey games, Playroom]
 
 # Audrey's Playroom
 
-Six original, ad-free games for little kids in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
+Eight original, ad-free games for little kids in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
 
 ## Contents
 - [[#The games]]
@@ -76,6 +76,13 @@ Six original, ad-free games for little kids in one offline web app for Audrey's 
 - The shelf button puts the cookie on the bake sale shelf. Tapping a cookie on the shelf opens it again.
 - Every pack and picture list is in [[Cookie Cottage art brief]]. The game uses `art/cookies/<name>.png` in place of a drawn picture whenever that file exists. Cookie shapes always stay drawn in code.
 
+### Movie Night Maker (make a movie, make snacks, watch it with friends)
+
+- Make a Movie: pick a place and up to three stars, then build up to five scenes with moves, music and magic. Act it out records the stars as kids drag them.
+- Snack Stand: popcorn, candy, drinks and hot snacks go on a tray.
+- Watch It: friends walk into the theater with snacks, the movie plays on the big screen, and a new star or place opens after each show.
+- It lives in `movie/` with its own [[movie/README|README]] and [[movie/ChatGPT art brief|art brief]]. Its ChatGPT pictures go in `movie/art/`.
+
 ### Built for little hands
 
 - No reading needed, no timers, no wrong answers, no text boxes, no links out.
@@ -116,7 +123,7 @@ Six original, ad-free games for little kids in one offline web app for Audrey's 
 
 | File | What it is |
 |---|---|
-| `index.html` | Game menu with six big picture buttons |
+| `index.html` | Game menu with eight big picture buttons |
 | `vet.html`, `js/vet.js`, `js/art-animals.js` | Pet vet game and its animal art |
 | `salon.html`, `js/salon.js`, `js/art-girl.js` | Salon game and its character art |
 | `groom.html`, `js/groom.js`, `js/art-groom.js` | Pup Spa and its puppy art |
@@ -126,6 +133,7 @@ Six original, ad-free games for little kids in one offline web app for Audrey's 
 | `cookies.html`, `js/cookies.js`, `js/art-cookies.js` | Cookie Cottage and its art, packs and shapes |
 | `art/cookies/` | ChatGPT pictures for Cookie Cottage, once made (see [[Cookie Cottage art brief]]) |
 | `art/trip/` | ChatGPT pictures for Wander Wagon, once made (see [[Wander Wagon art brief]]) |
+| `movie/` | Movie Night Maker: its own page, code, drawn art, art brief and `movie/art/` for its ChatGPT pictures |
 | `js/common.js`, `css/common.css` | Shared drag, sound, effects and layout |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Home-screen install and offline cache |
 
