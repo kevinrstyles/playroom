@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#FFF4FA;color-scheme:light only">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFE1F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Playroom">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/common.css">
+<title>Cookie Cottage</title>
+<style>
+  @media (orientation: landscape) {
+    .app { grid-template-columns: 1fr 300px; }
+    .tray { gap: 10px; padding: 10px; }
+  }
+  .topbar { gap: 8px; }
+  .topbar .icon-btn { width: 64px; height: 64px; }
+  .topbar .icon-btn svg, .topbar .icon-btn img { width: 50px; height: 50px; }
+  .topbar .icon-btn.done { background-image: linear-gradient(180deg, #F2FFF0 0%, #CFF5C8 100%); box-shadow: 0 5px 0 #5BBF6A, 0 8px 14px rgba(40, 120, 60, .22); }
+  .tool img, .icon-btn img, .chip img { pointer-events: none; }
+  .tool img { width: 120px; height: 120px; }
+  .swatch svg, .swatch img { width: 50px; height: 50px; }
+  .big-swatch { width: 92px; height: 92px; }
+  .big-swatch svg { width: 76px; height: 76px; }
+  .chip {
+    width: 92px; height: 92px; border-radius: 26px;
+    background: #FFFFFF; background-image: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFF0F8 60%, #FFDDF0 100%);
+    box-shadow: 0 6px 0 #D978B4, 0 10px 16px rgba(120, 40, 110, .22), inset 0 0 0 4px #FFFFFF;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .chip svg, .chip img { width: 78px; height: 78px; pointer-events: none; }
+  .chip.sel { background-image: linear-gradient(180deg, #FFF7C2 0%, #FFD84D 100%); box-shadow: 0 6px 0 #E0A100, 0 0 0 4px #FFFFFF, 0 10px 18px rgba(224, 161, 0, .45); }
+  .chip.quiet { width: 74px; height: 74px; border-radius: 22px; background-image: linear-gradient(180deg, #FFFFFF 0%, #F3ECF8 100%); box-shadow: 0 5px 0 #B9A2C9, 0 8px 12px rgba(90, 60, 120, .18); }
+  .chip.quiet svg { width: 56px; height: 56px; }
+  .chip:active, .chip.pressed { transform: translateY(4px); }
+  .chip.lifted { opacity: .35; }
+  .ghost img { width: 100%; height: 100%; }
+  @media (orientation: landscape) {
+    .chip { width: 84px; height: 84px; }
+    .chip svg, .chip img { width: 70px; height: 70px; }
+    .swatch { width: 58px; height: 58px; }
+  }
+  @media (max-width: 700px) and (orientation: portrait) {
+    .topbar { gap: 4px; padding: 8px; }
+    .topbar .icon-btn { width: 50px; height: 50px; }
+    .topbar .icon-btn svg, .topbar .icon-btn img { width: 40px; height: 40px; }
+    .chip { width: 76px; height: 76px; }
+    .chip svg { width: 62px; height: 62px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar"></div>
+  <div class="stage-wrap">
+    <svg id="stage" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <g id="scene"></g>
+    </svg>
+  </div>
+  <div class="tray" id="tray"></div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/art-cookies.js"></script>
+<script src="js/cookies.js"></script>
+</body>
+</html>

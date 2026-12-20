@@ -8,7 +8,7 @@ aliases: [Audrey games, Playroom]
 
 # Audrey's Playroom
 
-Four original, ad-free games for little kids in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
+Six original, ad-free games for little kids in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
 
 ## Contents
 - [[#The games]]
@@ -68,6 +68,14 @@ Four original, ad-free games for little kids in one offline web app for Audrey's
 - After the third star the family poses for a postcard and the trip gets a gold stamp on the map. Tapping anyone in the family makes them jump and cheer.
 - All 80 pictures and their ChatGPT prompts are in [[Wander Wagon art brief]]. The game uses `art/trip/<name>.png` in place of its drawn picture whenever that file exists.
 
+### Cookie Cottage (cookie and gingerbread house decorating)
+
+- Eight season packs on a cookie shop shelf: Gingerbread Village, Sweetheart, Lucky Rainbow, Spring Garden, Summer Fun, Spooky Cute, Harvest and Birthday Party. The pack for the current month glows.
+- Pick a cookie on the baking sheet (the gingerbread house is in Gingerbread Village) and a dough flavor.
+- Decorate in any order: change the dough, spread frosting (tap a color to cover it all, or drag to spread part), pipe icing lines and dots with a finger, shake sprinkles, and drag or tap candies onto the cookie. Undo and a sponge are always in the tray.
+- The shelf button puts the cookie on the bake sale shelf. Tapping a cookie on the shelf opens it again.
+- Every pack and picture list is in [[Cookie Cottage art brief]]. The game uses `art/cookies/<name>.png` in place of a drawn picture whenever that file exists. Cookie shapes always stay drawn in code.
+
 ### Built for little hands
 
 - No reading needed, no timers, no wrong answers, no text boxes, no links out.
@@ -102,19 +110,21 @@ Four original, ad-free games for little kids in one offline web app for Audrey's
 ## Grown-up controls
 
 - Each screen has a faint gear in the top-right corner. Hold it for 2 seconds to open the grown-up panel.
-- The panel turns sound effects and music on or off separately, goes back to the game menu, and resets the vet hearts or clears saved salon, puppy or treat photos. In Wander Wagon it also clears the trip stamps on the map.
+- The panel turns sound effects and music on or off separately, goes back to the game menu, and resets the vet hearts or clears saved salon, puppy or treat photos. In Cookie Cottage it clears the bake sale shelf. In Wander Wagon it also clears the trip stamps on the map.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Game menu with five big picture buttons |
+| `index.html` | Game menu with six big picture buttons |
 | `vet.html`, `js/vet.js`, `js/art-animals.js` | Pet vet game and its animal art |
 | `salon.html`, `js/salon.js`, `js/art-girl.js` | Salon game and its character art |
 | `groom.html`, `js/groom.js`, `js/art-groom.js` | Pup Spa and its puppy art |
 | `bake.html`, `js/bake.js`, `js/art-bake.js` | Sprinkle Bakery and its art |
 | `art/bake/` | ChatGPT pictures for Sprinkle Bakery, once made (see the art brief, Part 4) |
 | `trip.html`, `js/trip.js`, `js/art-trip.js`, `css/trip.css` | Wander Wagon, its placeholder art and its animations |
+| `cookies.html`, `js/cookies.js`, `js/art-cookies.js` | Cookie Cottage and its art, packs and shapes |
+| `art/cookies/` | ChatGPT pictures for Cookie Cottage, once made (see [[Cookie Cottage art brief]]) |
 | `art/trip/` | ChatGPT pictures for Wander Wagon, once made (see [[Wander Wagon art brief]]) |
 | `js/common.js`, `css/common.css` | Shared drag, sound, effects and layout |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Home-screen install and offline cache |
@@ -123,7 +133,7 @@ All art is drawn in code. Nothing is copied from any App Store game. Sprinkle Ba
 
 ## Changing it later
 
-- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v7`) and push to the repository, so the iPad picks up the change the next time it is online.
+- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v8`) and push to the repository, so the iPad picks up the change the next time it is online.
 - Saved hearts and photos live in Safari's storage on the iPad only.
 
 ## Next steps
