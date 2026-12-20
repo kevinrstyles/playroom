@@ -22,7 +22,7 @@ Three original, ad-free games for little kids in one offline web app for Audrey'
 
 ### Paws and Patches Clinic (pet vet)
 
-- Tap a patient on the waiting-room bench: a fox, a puppy, a kitty or a bear cub.
+- Tap a patient on the waiting-room couch: a fox, a puppy, a lavender kitty, a black kitten or a bear cub.
 - Each visit has two random problems plus a snack. One big tool shows at a time; she drags it onto the dashed circles.
 - Care steps: scrub germs with a sponge, pull thorns with tweezers, put on bandages, check a fever then give medicine, scan a sore foot then wrap it in a cast, then feed the patient (berries, bone, fish or honey).
 - Gold stars fill in at the top as she goes. The patient cheers, gets a medal, and earns a heart under its spot on the bench.
@@ -98,7 +98,7 @@ All art is drawn in code. Nothing is copied from any App Store game.
 
 ## Changing it later
 
-- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v4`) and push to the repository, so the iPad picks up the change the next time it is online.
+- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v5`) and push to the repository, so the iPad picks up the change the next time it is online.
 - Saved hearts and photos live in Safari's storage on the iPad only.
 
 ## Next steps

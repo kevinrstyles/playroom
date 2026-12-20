@@ -9,7 +9,7 @@
   var top = document.getElementById('topbar');
   var NS = 'http://www.w3.org/2000/svg';
   var AX = 500, AY = 450; // where the patient sits on the exam table
-  var LOBBY = ['fox', 'puppy', 'kitty', 'bear'];
+  var LOBBY = ['fox', 'puppy', 'kitty', 'blackcat', 'bear'];
   svg.insertAdjacentHTML('afterbegin', P.SHADE_DEFS);
 
   /* g(html, cls, tr): when a transform is given, the class (and any CSS animation)
@@ -102,7 +102,7 @@
   /* ---------- Lobby ---------- */
   var mode = 'lobby';
   function hearts(n) {
-    var s = '', show = Math.min(n, 8);
+    var s = '', show = Math.min(n, 5);
     for (var i = 0; i < show; i++) {
       var x = (i - (show - 1) / 2) * 34;
       s += '<path transform="translate(' + x + ' 0) scale(.9)" d="M0 10 C-22 -6 -12 -24 0 -12 C12 -24 22 -6 0 10 Z" fill="#FF5C8D"/>';
@@ -116,15 +116,15 @@
     scene.innerHTML = '';
     scene.appendChild(g(room(true)));
     LOBBY.forEach(function (kind, i) {
-      var x = 155 + i * 230;
+      var x = 140 + i * 180;
       var wrap = g('', 'tap-target');
-      var pet = g(A.animal(kind, 'sad'), '', 'translate(' + x + ' 470) scale(.52)');
+      var pet = g(A.animal(kind, 'sad'), '', 'translate(' + x + ' 478) scale(.46)');
       wrap.appendChild(pet);
       var n = P.Store.get('vet.healed.' + kind, 0);
       wrap.appendChild(g(hearts(n), '', 'translate(' + x + ' 730)'));
       // big invisible tap area
       var hit = document.createElementNS(NS, 'rect');
-      hit.setAttribute('x', x - 110); hit.setAttribute('y', 330); hit.setAttribute('width', 220); hit.setAttribute('height', 300);
+      hit.setAttribute('x', x - 88); hit.setAttribute('y', 330); hit.setAttribute('width', 176); hit.setAttribute('height', 300);
       hit.setAttribute('fill', '#FFFFFF'); hit.setAttribute('fill-opacity', '0');
       wrap.appendChild(hit);
       wrap.addEventListener('pointerdown', function (e) {

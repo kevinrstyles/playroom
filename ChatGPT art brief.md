@@ -8,7 +8,7 @@ aliases: [Playroom art list]
 
 # ChatGPT art brief
 
-Every picture the three games need: 169 in all. Each one has the file name the game will load, its size, and a prompt ready to paste.
+Every picture the three games need: 173 in all. Each one has the file name the game will load, its size, and a prompt ready to paste.
 
 ## Contents
 - [[#How it works]]
@@ -51,7 +51,7 @@ Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 
 
 Make these first. Every mood picture later is an edit of these four.
 
-#### Fox, sad (the main picture)
+#### Fox cub, sad (the main picture)
 
 - [ ] `art/vet/fox-sad.png` ⏫
 
@@ -87,7 +87,19 @@ Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 
 A single kitten patient: soft lavender fur, three darker lavender stripes on the forehead, pink inside the pointed ears, a pink nose, thin whiskers, a long curvy tail on the right, bright green eyes with small lashes. Looking a little sad and unwell: worried eyebrows, a small frown, one small tear. Sitting upright facing the viewer, full body, front view, front paws together on the ground, back feet showing on both sides. Centered, the top of the ears about 8% from the top edge and the feet touching about 6% from the bottom edge. Square 1024x1024. Transparent background, PNG. No bandages, no props, nothing else in the picture.
 ```
 
-#### Bear, sad (the main picture)
+#### Black kitten, sad (the main picture)
+
+- [ ] `art/vet/blackcat-sad.png` ⏫
+
+```text
+FILE: art/vet/blackcat-sad.png
+
+Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
+
+A single black kitten patient: soft glossy black fur with subtle blue-gray highlights on the head, cheeks and paws so its shape and features read clearly (not a silhouette), a slightly lighter charcoal muzzle and chest, pink inside the pointed ears, a pink nose, thin white whiskers, a long curvy black tail on the right, big bright golden-yellow eyes with small lashes. Looking a little sad and unwell: worried eyebrows, a small frown, one small tear. Sitting upright facing the viewer, full body, front view, front paws together on the ground, back feet showing on both sides. Centered, the top of the ears about 8% from the top edge and the feet touching about 6% from the bottom edge. Square 1024x1024. Transparent background, PNG. No bandages, no props, nothing else in the picture.
+```
+
+#### Bear cub, sad (the main picture)
 
 - [ ] `art/vet/bear-sad.png` ⏫
 
@@ -111,7 +123,7 @@ END OF SECTION: Vet patients. List every file name you made in this section, in 
 
 Attach the sad picture of the same animal to each of these, so it stays the same animal.
 
-#### Fox, sick
+#### Fox cub, sick
 
 - [ ] `art/vet/fox-sick.png` ⏫
 - Attach: `art/vet/fox-sad.png`
@@ -121,10 +133,10 @@ FILE: art/vet/fox-sick.png
 
 Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
 
-Edit the attached image. Same fox, same colors, same pose, same size and same position in the frame. Change only the face: now feeling sick: droopy tired eyes, worried eyebrows, flushed red cheeks, and a small wavy mouth. Square 1024x1024. Transparent background, PNG.
+Edit the attached image. Same fox cub, same colors, same pose, same size and same position in the frame. Change only the face: now feeling sick: droopy tired eyes, worried eyebrows, flushed red cheeks, and a small wavy mouth. Square 1024x1024. Transparent background, PNG.
 ```
 
-#### Fox, eating
+#### Fox cub, eating
 
 - [ ] `art/vet/fox-eating.png` ⏫
 - Attach: `art/vet/fox-sad.png`
@@ -134,10 +146,10 @@ FILE: art/vet/fox-eating.png
 
 Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
 
-Edit the attached image. Same fox, same colors, same pose, same size and same position in the frame. Change only the face: now happily munching food: eyes closed in a happy curve, cheeks puffed, mouth slightly open and chewing. Square 1024x1024. Transparent background, PNG.
+Edit the attached image. Same fox cub, same colors, same pose, same size and same position in the frame. Change only the face: now happily munching food: eyes closed in a happy curve, cheeks puffed, mouth slightly open and chewing. Square 1024x1024. Transparent background, PNG.
 ```
 
-#### Fox, happy
+#### Fox cub, happy
 
 - [ ] `art/vet/fox-happy.png` ⏫
 - Attach: `art/vet/fox-sad.png`
@@ -147,7 +159,7 @@ FILE: art/vet/fox-happy.png
 
 Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
 
-Edit the attached image. Same fox, same colors, same pose, same size and same position in the frame. Change only the face: now feeling all better and very happy: big open smile, happy closed curved eyes, rosy pink cheeks. Square 1024x1024. Transparent background, PNG.
+Edit the attached image. Same fox cub, same colors, same pose, same size and same position in the frame. Change only the face: now feeling all better and very happy: big open smile, happy closed curved eyes, rosy pink cheeks. Square 1024x1024. Transparent background, PNG.
 ```
 
 #### Puppy, sick
@@ -228,7 +240,46 @@ Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 
 Edit the attached image. Same kitty, same colors, same pose, same size and same position in the frame. Change only the face: now feeling all better and very happy: big open smile, happy closed curved eyes, rosy pink cheeks. Square 1024x1024. Transparent background, PNG.
 ```
 
-#### Bear, sick
+#### Black kitten, sick
+
+- [ ] `art/vet/blackcat-sick.png` ⏫
+- Attach: `art/vet/blackcat-sad.png`
+
+```text
+FILE: art/vet/blackcat-sick.png
+
+Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
+
+Edit the attached image. Same black kitten, same colors, same pose, same size and same position in the frame. Change only the face: now feeling sick: droopy tired eyes, worried eyebrows, flushed red cheeks, and a small wavy mouth. Square 1024x1024. Transparent background, PNG.
+```
+
+#### Black kitten, eating
+
+- [ ] `art/vet/blackcat-eating.png` ⏫
+- Attach: `art/vet/blackcat-sad.png`
+
+```text
+FILE: art/vet/blackcat-eating.png
+
+Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
+
+Edit the attached image. Same black kitten, same colors, same pose, same size and same position in the frame. Change only the face: now happily munching food: eyes closed in a happy curve, cheeks puffed, mouth slightly open and chewing. Square 1024x1024. Transparent background, PNG.
+```
+
+#### Black kitten, happy
+
+- [ ] `art/vet/blackcat-happy.png` ⏫
+- Attach: `art/vet/blackcat-sad.png`
+
+```text
+FILE: art/vet/blackcat-happy.png
+
+Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
+
+Edit the attached image. Same black kitten, same colors, same pose, same size and same position in the frame. Change only the face: now feeling all better and very happy: big open smile, happy closed curved eyes, rosy pink cheeks. Square 1024x1024. Transparent background, PNG.
+```
+
+#### Bear cub, sick
 
 - [ ] `art/vet/bear-sick.png` ⏫
 - Attach: `art/vet/bear-sad.png`
@@ -238,10 +289,10 @@ FILE: art/vet/bear-sick.png
 
 Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
 
-Edit the attached image. Same bear, same colors, same pose, same size and same position in the frame. Change only the face: now feeling sick: droopy tired eyes, worried eyebrows, flushed red cheeks, and a small wavy mouth. Square 1024x1024. Transparent background, PNG.
+Edit the attached image. Same bear cub, same colors, same pose, same size and same position in the frame. Change only the face: now feeling sick: droopy tired eyes, worried eyebrows, flushed red cheeks, and a small wavy mouth. Square 1024x1024. Transparent background, PNG.
 ```
 
-#### Bear, eating
+#### Bear cub, eating
 
 - [ ] `art/vet/bear-eating.png` ⏫
 - Attach: `art/vet/bear-sad.png`
@@ -251,10 +302,10 @@ FILE: art/vet/bear-eating.png
 
 Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
 
-Edit the attached image. Same bear, same colors, same pose, same size and same position in the frame. Change only the face: now happily munching food: eyes closed in a happy curve, cheeks puffed, mouth slightly open and chewing. Square 1024x1024. Transparent background, PNG.
+Edit the attached image. Same bear cub, same colors, same pose, same size and same position in the frame. Change only the face: now happily munching food: eyes closed in a happy curve, cheeks puffed, mouth slightly open and chewing. Square 1024x1024. Transparent background, PNG.
 ```
 
-#### Bear, happy
+#### Bear cub, happy
 
 - [ ] `art/vet/bear-happy.png` ⏫
 - Attach: `art/vet/bear-sad.png`
@@ -264,7 +315,7 @@ FILE: art/vet/bear-happy.png
 
 Polished, bright 2D mobile game art for a girls' pet vet clinic game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, big sparkly eyes, candy colors (hot pink, aqua, lavender, sunshine yellow). Stylish, not babyish, not realistic. No text, no logos, no watermark.
 
-Edit the attached image. Same bear, same colors, same pose, same size and same position in the frame. Change only the face: now feeling all better and very happy: big open smile, happy closed curved eyes, rosy pink cheeks. Square 1024x1024. Transparent background, PNG.
+Edit the attached image. Same bear cub, same colors, same pose, same size and same position in the frame. Change only the face: now feeling all better and very happy: big open smile, happy closed curved eyes, rosy pink cheeks. Square 1024x1024. Transparent background, PNG.
 ```
 
 #### End of vet patient moods

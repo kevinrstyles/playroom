@@ -1,5 +1,5 @@
 /* Offline cache for Audrey's Playroom. Bump VERSION when any file changes. */
-var VERSION = 'playroom-v3';
+var VERSION = 'playroom-v4';
 var FILES = [
   './', 'index.html', 'vet.html', 'salon.html', 'groom.html', 'manifest.webmanifest',
   'css/common.css', 'js/common.js', 'js/art-animals.js', 'js/art-girl.js', 'js/art-groom.js', 'js/vet.js', 'js/salon.js', 'js/groom.js',

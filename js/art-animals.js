@@ -7,6 +7,7 @@
     fox:   { iris: '#7A4618', fur: '#FF9A3C', dark: '#D9692A', belly: '#FFF3E3', ears: 'pointy', earIn: '#FFF3E3', muzzle: '#FFF3E3', nose: INK, tail: 'bushy', food: 'berries' },
     puppy: { iris: '#5A3620', fur: '#F7D08E', dark: '#B5793E', belly: '#FFF8EC', ears: 'floppy', earIn: '#B9814C', muzzle: '#FFF8EC', nose: INK, tail: 'wag', food: 'bone', patch: true },
     kitty: { iris: '#3F8A63', lashes: true, fur: '#C9B8FF', dark: '#8E7AE0', belly: '#F4F2FF', ears: 'cat', earIn: '#FFC6DA', muzzle: '#F4F2FF', nose: '#FF8FB1', tail: 'cat', food: 'fish', stripes: true, whiskers: true },
+    blackcat: { iris: '#E8C82E', lashes: true, line: '#E9DDF7', whisker: '#E9DDF7', fur: '#2F2A3A', dark: '#16121E', belly: '#4A4358', ears: 'cat', earIn: '#FF9EC0', muzzle: '#4E465E', nose: '#FF8FB1', tail: 'cat', food: 'fish', whiskers: true },
     bear:  { iris: '#3A2618', fur: '#BD7A3C', dark: '#8A5426', belly: '#EBCFA8', ears: 'round', earIn: '#EBCFA8', muzzle: '#EBCFA8', nose: INK, tail: 'stub', food: 'honey' }
   };
 
@@ -53,12 +54,12 @@
   }
 
   function face(kind, mood) {
-    var k = KINDS[kind], s = '';
+    var k = KINDS[kind], s = '', L = k.line || INK;
     s += '<ellipse cx="0" cy="-38" rx="54" ry="40" fill="' + k.muzzle + '"/><ellipse cx="0" cy="-38" rx="54" ry="40" fill="url(#sheen-v)" opacity=".6"/>';
     [-1, 1].forEach(function (d) {
       var ex = d * 44, ey = -100;
       if (mood === 'happy') {
-        s += '<path d="M' + (ex - 22) + ' ' + (ey + 8) + ' Q' + ex + ' ' + (ey - 24) + ' ' + (ex + 22) + ' ' + (ey + 8) + '" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/>';
+        s += '<path d="M' + (ex - 22) + ' ' + (ey + 8) + ' Q' + ex + ' ' + (ey - 24) + ' ' + (ex + 22) + ' ' + (ey + 8) + '" fill="none" stroke="' + L + '" stroke-width="10" stroke-linecap="round"/>';
       } else {
         var ix = ex + d * 2, iy = ey + 4;
         s += '<ellipse cx="' + ex + '" cy="' + ey + '" rx="26" ry="30" fill="#FFFFFF"/>' +
@@ -67,10 +68,10 @@
           '<circle cx="' + ix + '" cy="' + iy + '" r="9" fill="#140818"/>' +
           '<circle cx="' + (ix + 7) + '" cy="' + (iy - 8) + '" r="7" fill="#FFFFFF"/>' +
           '<circle cx="' + (ix - 6) + '" cy="' + (iy + 8) + '" r="3" fill="#FFFFFF"/>' +
-          '<path d="M' + (ex - 26) + ' ' + (ey - 4) + ' Q' + ex + ' ' + (ey - 56) + ' ' + (ex + 26) + ' ' + (ey - 4) + '" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
-        if (k.lashes) s += '<path d="M' + (ex + d * 22) + ' ' + (ey - 18) + ' l' + (d * 10) + ' -8 M' + (ex + d * 26) + ' ' + (ey - 8) + ' l' + (d * 11) + ' -3" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
+          '<path d="M' + (ex - 26) + ' ' + (ey - 4) + ' Q' + ex + ' ' + (ey - 56) + ' ' + (ex + 26) + ' ' + (ey - 4) + '" fill="none" stroke="' + L + '" stroke-width="5" stroke-linecap="round"/>';
+        if (k.lashes) s += '<path d="M' + (ex + d * 22) + ' ' + (ey - 18) + ' l' + (d * 10) + ' -8 M' + (ex + d * 26) + ' ' + (ey - 8) + ' l' + (d * 11) + ' -3" stroke="' + L + '" stroke-width="4" stroke-linecap="round"/>';
         var inner = ex - d * 22, outer = ex + d * 20;
-        s += '<path d="M' + inner + ' ' + (ey - 50) + ' L' + outer + ' ' + (ey - 38) + '" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>';
+        s += '<path d="M' + inner + ' ' + (ey - 50) + ' L' + outer + ' ' + (ey - 38) + '" stroke="' + L + '" stroke-width="7" stroke-linecap="round"/>';
       }
     });
     if (mood === 'happy') {
@@ -79,20 +80,20 @@
     if (mood === 'sick') {
       s += '<ellipse cx="-80" cy="-52" rx="26" ry="17" fill="#FF4F4F" opacity=".5"/><ellipse cx="80" cy="-52" rx="26" ry="17" fill="#FF4F4F" opacity=".5"/>';
     }
-    s += '<ellipse cx="0" cy="-56" rx="16" ry="11" fill="' + k.nose + '"/><ellipse cx="-5" cy="-60" rx="5" ry="3" fill="#FFFFFF" opacity=".6"/><path d="M0 -46 L0 -34" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<ellipse cx="0" cy="-56" rx="16" ry="11" fill="' + k.nose + '"/><ellipse cx="-5" cy="-60" rx="5" ry="3" fill="#FFFFFF" opacity=".6"/><path d="M0 -46 L0 -34" stroke="' + L + '" stroke-width="5" stroke-linecap="round"/>';
     if (mood === 'happy') {
-      s += '<path d="M-28 -32 Q0 14 28 -32 Z" fill="#7A2E3B" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><ellipse cx="0" cy="-15" rx="12" ry="7" fill="#FF7A93"/>';
+      s += '<path d="M-28 -32 Q0 14 28 -32 Z" fill="#7A2E3B" stroke="' + L + '" stroke-width="4" stroke-linejoin="round"/><ellipse cx="0" cy="-15" rx="12" ry="7" fill="#FF7A93"/>';
     } else if (mood === 'chew') {
       s += '<ellipse cx="0" cy="-20" rx="14" ry="12" fill="#7A2E3B"/>';
     } else if (mood === 'sick') {
-      s += '<path d="M-24 -18 q6 -8 12 0 q6 8 12 0 q6 -8 12 0 q6 8 12 0" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
+      s += '<path d="M-24 -18 q6 -8 12 0 q6 8 12 0 q6 -8 12 0 q6 8 12 0" fill="none" stroke="' + L + '" stroke-width="5" stroke-linecap="round"/>';
     } else {
-      s += '<path d="M-22 -14 Q0 -32 22 -14" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>';
+      s += '<path d="M-22 -14 Q0 -32 22 -14" fill="none" stroke="' + L + '" stroke-width="6" stroke-linecap="round"/>';
       s += '<path d="M-74 -78 q-9 14 0 20 q9 -6 0 -20 Z" fill="#7FC8F8"/>';
     }
     if (k.whiskers) {
       [-1, 1].forEach(function (d) {
-        s += '<path d="M' + (d * 46) + ' -42 L' + (d * 116) + ' -58 M' + (d * 46) + ' -32 L' + (d * 118) + ' -30" stroke="' + k.dark + '" stroke-width="4" stroke-linecap="round"/>';
+        s += '<path d="M' + (d * 46) + ' -42 L' + (d * 116) + ' -58 M' + (d * 46) + ' -32 L' + (d * 118) + ' -30" stroke="' + (k.whisker || k.dark) + '" stroke-width="4" stroke-linecap="round"/>';
       });
     }
     return s;
