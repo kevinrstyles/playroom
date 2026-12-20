@@ -1,0 +1,51 @@
+/* Wander Wagon styles. Colors are hard-coded; common.css forces the light scheme. */
+.app.trip-app {
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr;
+  grid-template-areas: "top" "stage";
+  background: #BDEBFF;
+}
+@media (orientation: landscape) {
+  .app.trip-app { grid-template-rows: auto 1fr; grid-template-columns: 1fr; grid-template-areas: "top" "stage"; }
+}
+.trip-app .topbar { min-height: 78px; }
+.trip-app .stage-wrap { background: #BDEBFF; transition: background-color .35s; }
+#stage { transition: opacity .26s ease; }
+.fading #stage { opacity: 0; }
+
+.tstars, .stamps { display: flex; gap: 10px; align-items: center; }
+.tstar { width: 56px; height: 56px; }
+.tstar.on { animation: popIn .45s cubic-bezier(.2, 1.6, .5, 1); }
+.stamp-mini { width: 48px; height: 48px; opacity: .4; }
+.stamp-mini.on { opacity: 1; }
+
+/* SVG motion. Animations always run on an inner group, never on the
+   group that holds the position, so the two never fight. */
+g.lifted { opacity: .35; }
+/* Rings, puffs and overlays never catch a tap meant for what's under them */
+.pulse-ring, .float-up, .no-hit, .twinkle { pointer-events: none; }
+.tap-target, .member { cursor: pointer; }
+.idle { animation: idle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes idle { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.018, .982); } }
+.floaty { animation: floaty 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-20px) rotate(3deg); } }
+.jump { animation: jump .6s cubic-bezier(.3, 1.4, .5, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes jump { 0% { transform: translateY(0) scale(1.06, .92); } 40% { transform: translateY(-40px) scale(.96, 1.05); } 100% { transform: translateY(0) scale(1, 1); } }
+.throb { animation: throb 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes throb { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.jiggle { animation: jiggle .5s ease-in-out; transform-box: fill-box; transform-origin: 50% 0%; }
+@keyframes jiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+.twinkle { animation: twinkle 1.6s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: .1; } 50% { opacity: 1; } }
+.flicker { animation: flicker .1s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+@keyframes flicker { from { transform: scale(.9, .8); } to { transform: scale(1.1, 1.2); } }
+.flow { animation: flow .5s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -44; } }
+.spurt { animation: spurt .45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes spurt { from { transform: scale(1, .93); } to { transform: scale(1.04, 1.04); } }
+.wave { animation: wave .9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wave { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.press { animation: press .25s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes press { 50% { transform: scale(1.06, .8); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+@keyframes drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(40px); } }

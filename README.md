@@ -56,6 +56,18 @@ Four original, ad-free games for little kids in one offline web app for Audrey's
 - Decorate: seven frosting colors, five sprinkle shakers (drag over the treat or tap), and six toppings to drag on: cherry, strawberry, heart, star, candle and sugar flower. The sponge wipes sprinkles and toppings off.
 - Camera: saves the treat to the photo string in the shop. Tapping a saved photo brings that treat back to decorate.
 
+### Wander Wagon (family trips)
+
+- The family van sits on a map with five round signs. Tapping one drives the van down the road to that trip.
+- Each trip has three activities, each worth a gold star:
+  - Beach: build a sandcastle with the bucket, collect sparkly shells, bounce a beach ball along the family.
+  - Water park: ride the twisty slide into the pool, fill the tipping bucket until it dumps on the family, turn on colored water jets.
+  - Playground: push little sister on the swing, bounce the seesaw, pop bubbles.
+  - Outer space: a 3, 2, 1 launch button, fly to planets to meet friendly aliens, catch shooting stars in a jar.
+  - Theme park: two coaster rides through a loop, turn the Ferris wheel, hand snacks from the cart to each family member.
+- After the third star the family poses for a postcard and the trip gets a gold stamp on the map. Tapping anyone in the family makes them jump and cheer.
+- All 80 pictures and their ChatGPT prompts are in [[Wander Wagon art brief]]. The game uses `art/trip/<name>.png` in place of its drawn picture whenever that file exists.
+
 ### Built for little hands
 
 - No reading needed, no timers, no wrong answers, no text boxes, no links out.
@@ -90,18 +102,20 @@ Four original, ad-free games for little kids in one offline web app for Audrey's
 ## Grown-up controls
 
 - Each screen has a faint gear in the top-right corner. Hold it for 2 seconds to open the grown-up panel.
-- The panel turns sound effects and music on or off separately, goes back to the game menu, and resets the vet hearts or clears saved salon, puppy or treat photos.
+- The panel turns sound effects and music on or off separately, goes back to the game menu, and resets the vet hearts or clears saved salon, puppy or treat photos. In Wander Wagon it also clears the trip stamps on the map.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Game menu with four big picture buttons |
+| `index.html` | Game menu with five big picture buttons |
 | `vet.html`, `js/vet.js`, `js/art-animals.js` | Pet vet game and its animal art |
 | `salon.html`, `js/salon.js`, `js/art-girl.js` | Salon game and its character art |
 | `groom.html`, `js/groom.js`, `js/art-groom.js` | Pup Spa and its puppy art |
 | `bake.html`, `js/bake.js`, `js/art-bake.js` | Sprinkle Bakery and its art |
 | `art/bake/` | ChatGPT pictures for Sprinkle Bakery, once made (see the art brief, Part 4) |
+| `trip.html`, `js/trip.js`, `js/art-trip.js`, `css/trip.css` | Wander Wagon, its placeholder art and its animations |
+| `art/trip/` | ChatGPT pictures for Wander Wagon, once made (see [[Wander Wagon art brief]]) |
 | `js/common.js`, `css/common.css` | Shared drag, sound, effects and layout |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Home-screen install and offline cache |
 
@@ -109,7 +123,7 @@ All art is drawn in code. Nothing is copied from any App Store game. Sprinkle Ba
 
 ## Changing it later
 
-- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v6`) and push to the repository, so the iPad picks up the change the next time it is online.
+- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v7`) and push to the repository, so the iPad picks up the change the next time it is online.
 - Saved hearts and photos live in Safari's storage on the iPad only.
 
 ## Next steps
