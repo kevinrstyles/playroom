@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#FFF4FA;color-scheme:light only">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFE1F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Playroom">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/common.css">
+<title>Audrey's Playroom</title>
+<style>
+  .hub {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin;
+    padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);
+    background: #FFD6EC;
+    background-image: radial-gradient(circle at 20% 15%, #FFFFFF 0%, rgba(255,255,255,0) 35%), linear-gradient(160deg, #FFC2E2 0%, #D9C2FF 55%, #B8E8FF 100%);
+  }
+  .hub h1 { margin: 0; font-size: 38px; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; letter-spacing: 1px; text-shadow: 0 3px 0 #D04F9A, 0 6px 14px rgba(140, 40, 120, .35); }
+  .cards { display: flex; gap: 5vmin; flex-wrap: wrap; justify-content: center; }
+  .card {
+    width: min(40vmin, 380px); height: min(40vmin, 380px); border-radius: 48px;
+    box-shadow: 0 10px 0 #F3A9CF; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    animation: toolPulse 2.2s ease-in-out infinite;
+  }
+  .card.vet { background: #A5E6F7; background-image: linear-gradient(160deg, #E3FAFF 0%, #8FDCF5 100%); box-shadow: 0 10px 0 #36A9CF, 0 18px 30px rgba(30, 100, 140, .3), inset 0 0 0 6px #FFFFFF; }
+  .card.salon { background: #FFB8DC; background-image: linear-gradient(160deg, #FFEAF5 0%, #FF9FD0 100%); box-shadow: 0 10px 0 #D9479A, 0 18px 30px rgba(140, 40, 110, .3), inset 0 0 0 6px #FFFFFF; animation-delay: 1.1s; }
+  .card svg { width: 82%; height: 82%; }
+  .card span { font-size: 20px; font-weight: 700; color: #5B3A78; -webkit-text-fill-color: #5B3A78; margin-top: -6px; }
+  .corner { position: fixed; top: calc(env(safe-area-inset-top) + 12px); right: 14px; }
+  @media (orientation: portrait) { .cards { flex-direction: column; } .card { width: min(56vmin, 420px); height: min(56vmin, 420px); } }
+</style>
+</head>
+<body>
+<div class="hub">
+  <h1>Audrey's Playroom</h1>
+  <div class="cards">
+    <button class="card vet" id="go-vet" aria-label="Paws and Patches Clinic">
+      <svg id="vet-art" viewBox="-300 -320 600 600"></svg><span>Paws &amp; Patches</span>
+    </button>
+    <button class="card salon" id="go-salon" aria-label="Sparkle Studio">
+      <svg id="salon-art" viewBox="-300 -320 600 600"></svg><span>Sparkle Studio</span>
+    </button>
+  </div>
+  <div class="corner" id="corner"></div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/art-animals.js"></script>
+<script src="js/art-girl.js"></script>
+<script>
+(function () {
+  var P = window.Play;
+  document.getElementById('vet-art').innerHTML = P.SHADE_DEFS +
+    '<g transform="translate(-20 40) scale(.95)">' + window.Animals.animal('fox', 'happy') + '</g>' +
+    '<g transform="translate(70 120) rotate(-20)"><rect x="-44" y="-17" width="88" height="34" rx="17" fill="#8FE3C4" stroke="#4FBF97" stroke-width="4"/><rect x="-15" y="-13" width="30" height="26" rx="6" fill="#FFFFFF"/></g>';
+  var look = { client: 3, style: 'bun', hair: '#FF5FB0', acc: 'crown', stickers: [{ t: 'star', x: 92, y: 30 }], eyes: '#B48CF2', lips: '#FF3D8B', blush: '#FF8FA8', outfit: 1, neck: 'pearls' };
+  document.getElementById('salon-art').innerHTML = window.Girl.defs() + '<g transform="translate(0 20) scale(.8)">' + window.Girl.girl(look) + '</g>';
+  P.onTap(document.getElementById('go-vet'), function () { P.sfx.boing(); setTimeout(function () { location.href = 'vet.html'; }, 250); });
+  P.onTap(document.getElementById('go-salon'), function () { P.sfx.sparkle(); setTimeout(function () { location.href = 'salon.html'; }, 250); });
+  P.parentCorner(document.getElementById('corner'));
+})();
+</script>
+</body>
+</html>

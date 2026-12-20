@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#FFF4FA;color-scheme:light only">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFE1F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Playroom">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/common.css">
+<title>Sparkle Studio</title>
+<style>
+  @media (orientation: landscape) {
+    .app { grid-template-columns: 1fr 300px; }
+    .swatch { width: 56px; height: 56px; border-width: 4px; }
+    .swatch svg { width: 40px; height: 40px; }
+    .group-icon { width: 40px; height: 40px; }
+    .tray { gap: 10px; padding: 10px; }
+  }
+  .topbar .icon-btn { width: 64px; height: 64px; }
+  .topbar .icon-btn svg { width: 48px; height: 48px; }
+  @media (max-width: 700px) and (orientation: portrait) {
+    .topbar { gap: 6px; padding: 8px; }
+    .topbar .icon-btn { width: 54px; height: 54px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar"></div>
+  <div class="stage-wrap">
+    <svg id="stage" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <g id="scene"></g>
+    </svg>
+  </div>
+  <div class="tray" id="tray"></div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/art-girl.js"></script>
+<script src="js/salon.js"></script>
+</body>
+</html>
