@@ -1,20 +1,21 @@
 ---
 title: ChatGPT art brief
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [audrey, kids-games, art-brief, chatgpt]
 aliases: [Playroom art list]
 ---
 
 # ChatGPT art brief
 
-Every picture the three games need: 173 in all. Each one has the file name the game will load, its size, and a prompt ready to paste.
+Every picture the four games need, one part per game. Each one has the file name the game will load, its size, and a prompt ready to paste.
 
 ## Contents
 - [[#How it works]]
 - [[#Part 1 Vet chat]]
 - [[#Part 2 Salon chat]]
 - [[#Part 3 Pup Spa chat]]
+- [[#Part 4 Sprinkle Bakery chat]]
 - [[#Sending them back]]
 
 ## How it works
@@ -1643,11 +1644,119 @@ Reply "Ready" and wait for my first NEXT.
 - [ ] Section F: grooming tools and extras, 27 pictures 🔼
 - [ ] Section G: buttons and app icon, 10 pictures 🔽
 
+## Part 4 Sprinkle Bakery chat
+
+Sprinkle Bakery is the fourth game: pick a treat (cupcake, cookie, donut or cake), add the ingredients, pick a flavor, whisk, fill the pan, bake with the oven timer, then decorate with frosting, sprinkles and toppings and take a photo. It works now with pictures drawn in code. Each PNG you add replaces its drawn version, and any picture not made yet keeps the drawn one.
+
+Start a **new, fourth ChatGPT chat**, separate from the other three, and paste the message below. Then type `NEXT` for each picture. Every file goes in `art/bake/`.
+
+The frostings are white on purpose: the game recolors them into pink, chocolate, lavender, aqua, yellow and mint. Cookies are always round: the game cuts them into hearts, stars and flowers.
+
+```text
+I'm making original art for an ad-free iPad game for my young daughter: a baking game where she mixes, bakes and decorates treats. Every picture is about baking and sweet treats: no people, no human hands, no animals, no faces on the food. Nothing based on existing games, apps, brands or characters.
+
+Style for everything:
+Polished, bright 2D mobile game art for a girls' baking game, ages 5 to 8. Glossy cartoon look with soft gradient shading, clean outlines, candy colors (hot pink, aqua, lavender, sunshine yellow, mint). Stylish and delicious looking, not babyish, not realistic. No text, no logos, no watermark.
+
+Rules:
+- One image per request. When I type NEXT, make the next picture on the list below, in order.
+- Under every image, write its exact file name, and name the download that way if you can.
+- Square 1024x1024 with a transparent background, PNG, unless the line says Landscape.
+- Pictures of the same treat must line up exactly: same size, same position, same framing, so one can be laid on top of another. Flavors of the same treat change only the cake or dough color.
+- After the last picture of each section, reply with a numbered list of every file name in that section, in order.
+
+SECTION A: TREATS (one treat per picture, centered, plain and undecorated unless the line says frosting. No sprinkles, no toppings, no plate, no shadow.)
+Cupcakes, front view: a paper cupcake liner with pink and white vertical stripes fills the lower half. The liner's top rim is about 54% down and about 73% of the picture wide, and the liner's bottom edge is about 6% from the bottom edge. A rounded cake dome rises out of the liner to about 22% from the top. The top 20% of the picture stays empty.
+1. art/bake/treat-cupcake-vanilla.png: a golden vanilla cake dome.
+2. art/bake/frosting-cupcake.png: only the frosting for picture 1, nothing else: a tall glossy white swirl of frosting in three stacked rounded tiers with a little curl on top. Its wide bottom edge sits just above the liner rim, about 80% of the picture wide, and its tip is about 3% from the top. Pure white with soft light gray shading so the game can recolor it. Same framing as picture 1, transparent everywhere else.
+3. art/bake/treat-cupcake-chocolate.png: same as picture 1, with a rich chocolate brown cake dome.
+4. art/bake/treat-cupcake-strawberry.png: same as picture 1, with a pink strawberry cake dome.
+5. art/bake/treat-cupcake-blueberry.png: same as picture 1, with a soft lavender-blue cake dome with tiny blueberry bits.
+Cookies, seen straight from above: one round cookie, a perfect circle centered, about 88% of the picture wide, with a slightly darker baked rim and a few tiny texture specks.
+6. art/bake/treat-cookie-vanilla.png: a golden sugar cookie.
+7. art/bake/frosting-cookie.png: only the icing for picture 6: a smooth glossy white round icing layer, centered, about 74% of the picture wide, with a soft shine. Pure white with light gray shading so the game can recolor it. Transparent everywhere else.
+8. art/bake/treat-cookie-chocolate.png: same as picture 6, a dark cocoa chocolate cookie.
+9. art/bake/treat-cookie-strawberry.png: same as picture 6, a pink strawberry cookie.
+10. art/bake/treat-cookie-blueberry.png: same as picture 6, a lavender blueberry cookie.
+Donuts, seen straight from above: one round ring donut centered, about 88% of the picture wide, with a round hole in the middle about 30% of the picture wide.
+11. art/bake/treat-donut-vanilla.png: a golden fluffy donut.
+12. art/bake/frosting-donut.png: only the glaze for picture 11: a glossy white glaze ring with a gently wavy outer edge about 78% of the picture wide and a hole about 38% wide, centered. Pure white with light gray shading so the game can recolor it. Transparent everywhere else.
+13. art/bake/treat-donut-chocolate.png: same as picture 11, a chocolate donut.
+14. art/bake/treat-donut-strawberry.png: same as picture 11, a pink strawberry donut.
+15. art/bake/treat-donut-blueberry.png: same as picture 11, a lavender blueberry donut.
+Cakes, three-quarter front view from slightly above: one round layer cake with a cream filling stripe across the middle of its side. The cake fills about 94% of the width. Its flat top is an oval whose center is about 38% down, and its bottom curve is about 5% from the bottom edge.
+16. art/bake/treat-cake-vanilla.png: a golden vanilla sponge cake with a white cream stripe.
+17. art/bake/frosting-cake.png: only the frosting for picture 16: glossy white icing covering the whole top oval, with rounded drips of different lengths running down the front of the side. Pure white with light gray shading so the game can recolor it. Same framing as picture 16, transparent everywhere else.
+18. art/bake/treat-cake-chocolate.png: same as picture 16, a chocolate sponge with the white cream stripe.
+19. art/bake/treat-cake-strawberry.png: same as picture 16, a pink strawberry sponge with the white cream stripe.
+20. art/bake/treat-cake-blueberry.png: same as picture 16, a lavender blueberry sponge with the white cream stripe.
+
+SECTION B: ROOMS (Landscape 1536x1024, full background, not transparent, empty, no food in the middle, no people.)
+21. art/bake/room-kitchen.png: a bright, cozy pastel bakery kitchen. Pink polka-dot wall, colorful paper bunting across the top, a small shelf with jars in each upper corner, and a white counter top whose front edge runs straight across the whole picture about 70% down, with mint cabinets below. Keep the middle of the wall and the counter top completely clear, because the bowl, pan, oven and treats go there.
+22. art/bake/room-shop.png: the front of a sweet little bakery shop. A pink and white striped awning with a scalloped edge across the top 12%, a mint and white striped wall, a string of warm glowing fairy lights about 25% down, and a long white display shelf edge running straight across the picture about 52% down, with a mint cabinet front below it. Keep everything between 25% and 52% down clear, and keep the cabinet front plain, because treats and photos go there.
+
+SECTION C: OVEN, PANS AND BAKING TOOLS (one item per picture, centered.)
+23. art/bake/oven.png: a cute retro aqua mint oven, front view, filling about 84% of the width and 90% of the height. A white control panel across the top with three pink knobs and a small timer display, a big door with a silver handle bar and a dark glass window, little feet. The door is closed and the window is dark.
+24. art/bake/oven-on.png: the same oven, same position and size, now baking: the window glows warm orange and yellow with soft heat waves, and the timer display glows yellow.
+25. art/bake/pan-cupcake.png: a silver muffin tin, three-quarter front view from slightly above, filling the width from 3% to 97% and about 28% to 78% down. Six cups in two rows of three, cup centers about 20%, 50% and 80% across, rows about 42% and 64% down, each cup lined with an empty pink and white striped paper liner.
+26. art/bake/pan-cookie.png: a silver baking sheet with a light pink parchment paper on it, same angle, size and position as picture 25. Empty.
+27. art/bake/pan-donut.png: a silver donut pan with six empty ring-shaped molds, same angle, size, position and spot layout as picture 25.
+28. art/bake/pan-cake.png: an empty round silver cake pan, three-quarter view from slightly above, about 84% of the picture wide, its rim an oval centered about 52% down.
+29. art/bake/tool-bowl.png: a big glossy aqua mixing bowl with a pink stripe and white dots, front view from slightly above. The rim is a wide oval about 90% of the picture wide, centered about 35% down, and about 26% of the picture tall. Inside, the empty bowl is plain pale blue. The bowl's foot is about 10% from the bottom edge.
+30. art/bake/tool-stand.png: a white cake stand with a pink rim, front view from slightly above: a wide flat round top plate whose oval spans about 95% of the width with its center about 85% down, on a short pearly pedestal that reaches the bottom edge. Nothing on it.
+31. art/bake/tool-plate.png: a round white dessert plate seen straight from above with a pink rim and a dotted pink edge, centered, about 95% of the picture wide. Nothing on it.
+
+SECTION D: INGREDIENTS AND FLAVORS (one item per picture, centered, filling about 80% of the frame.)
+32. art/bake/ing-flour.png: a cute cream cloth flour sack tied at the top with a pink band, a pink circle label with a wheat sprig, a tiny puff of flour.
+33. art/bake/ing-sugar.png: a glass sugar jar with a pink lid, full of white sugar cubes, a tiny sparkle.
+34. art/bake/ing-egg.png: two smooth cream-colored eggs side by side.
+35. art/bake/ing-milk.png: a small milk carton, white with a light blue band and a white milk drop.
+36. art/bake/ing-butter.png: a block of yellow butter on a small white dish.
+37. art/bake/flavor-vanilla.png: a pale yellow round badge holding a vanilla flower and a vanilla bean pod.
+38. art/bake/flavor-chocolate.png: a round light cocoa badge holding a few squares of a chocolate bar.
+39. art/bake/flavor-strawberry.png: a round light pink badge holding a shiny red strawberry.
+40. art/bake/flavor-blueberry.png: a round light lavender badge holding a small cluster of blueberries with a leaf.
+
+SECTION E: TOPPINGS AND DECORATING TOOLS (one item per picture, centered, filling about 80% of the frame.)
+41. art/bake/top-cherry.png: a shiny red cherry with a green stem and a small leaf.
+42. art/bake/top-strawberry.png: a whole shiny red strawberry with a green leafy top.
+43. art/bake/top-heart.png: a glossy pink heart-shaped candy.
+44. art/bake/top-star.png: a glossy yellow star-shaped candy.
+45. art/bake/top-candle.png: a white and light blue striped birthday candle with a small glowing flame, standing upright.
+46. art/bake/top-flower.png: a sugar flower with white and pink petals and a yellow center.
+47. art/bake/tool-whisk.png: a silver balloon whisk with a pink handle, tilted.
+48. art/bake/tool-shaker.png: a glass sprinkle shaker with a pink lid with holes, full of rainbow sprinkles.
+49. art/bake/tool-piping.png: a frosting piping bag with pink frosting inside and a silver tip, tilted.
+
+SECTION F: BUTTONS AND MENU PICTURE (simple glossy game button icons, bold and readable at small size, no background shape.)
+50. art/bake/btn-mix.png: an aqua mixing bowl with a whisk in it.
+51. art/bake/btn-pan.png: a silver muffin tin with pink liners.
+52. art/bake/btn-bake.png: a small mint oven with a glowing orange window.
+53. art/bake/btn-decorate.png: a pink frosting piping bag.
+54. art/bake/btn-photo.png: a cute aqua instant camera.
+55. art/bake/icon-bake.png: the picture for this game's button on the game menu: a big pink frosted cupcake with rainbow sprinkles and a cherry on top, centered, filling about 85% of the frame, transparent background.
+
+Reply "Ready" and wait for my first NEXT.
+```
+
+### Sprinkle Bakery checklist
+
+- [ ] Section A: treats and frostings, 20 pictures ⏫
+- [ ] Section B: rooms, 2 pictures ⏫
+- [ ] Section C: oven, pans and baking tools, 9 pictures 🔼
+- [ ] Section D: ingredients and flavors, 9 pictures 🔼
+- [ ] Section E: toppings and decorating tools, 9 pictures 🔼
+- [ ] Section F: buttons and menu picture, 6 pictures 🔽
+
+> [!tip] Short list for one evening
+> Section A, the two rooms and the oven are what Audrey sees most. The game keeps its drawn version of anything not made yet, so a half-finished set still works.
+
+
 ## Sending them back
 
 - Send the PNGs in this thread, one section per message, as image files rather than a zip.
 - Paste ChatGPT's end-of-section file list into the same message. The app renames uploads, so the list in order is how I match each picture to its file.
-- I'll line them up with the tap spots, makeup and nail spots, wire them in, re-test both games and push the update to the playroom repo.
+- I'll line them up with the tap spots, makeup and nail spots, wire them in, re-test the games and push the update to the playroom repo. Sprinkle Bakery picks up its PNGs by file name, so its pictures only need to land in `art/bake/` with the right names.
 
 ```tasks
 not done

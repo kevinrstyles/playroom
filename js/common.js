@@ -402,6 +402,27 @@
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
 
+
+  /* ---------- Art loader: uses a PNG from the art/ folder when it is there,
+     and the drawn-in-code picture when it is not. Nothing loads from the internet. ---------- */
+  var Art = {
+    ok: {}, tried: {},
+    load: function (paths, done) {
+      var left = 0, finished = false;
+      function fin() { if (finished) return; finished = true; if (done) done(); }
+      paths.forEach(function (p) {
+        if (Art.tried[p]) return;
+        Art.tried[p] = true; left++;
+        var im = new Image();
+        im.onload = function () { Art.ok[p] = true; if (--left === 0) fin(); };
+        im.onerror = function () { if (--left === 0) fin(); };
+        im.src = p;
+      });
+      if (!left) fin(); else setTimeout(fin, 2500);
+    },
+    has: function (p) { return !!Art.ok[p]; }
+  };
+
   function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
@@ -428,7 +449,7 @@
   window.Play = {
     Store: Store, Sound: Sound, Music: Music, sfx: sfx, confetti: confetti, burst: burst, flash: flash,
     svgPoint: svgPoint, clientPoint: clientPoint, makeDraggable: makeDraggable, onTap: onTap,
-    hint: hint, clearHint: clearHint, parentCorner: parentCorner, rand: rand, shuffle: shuffle, el: el,
+    hint: hint, clearHint: clearHint, Art: Art, parentCorner: parentCorner, rand: rand, shuffle: shuffle, el: el,
     STAR_PATH: STAR_PATH, SHADE_DEFS: SHADE_DEFS, HOUSE: HOUSE, BACK: BACK, PARTY: PARTY
   };
 })();

@@ -8,7 +8,7 @@ aliases: [Audrey games, Playroom]
 
 # Audrey's Playroom
 
-Three original, ad-free games for little kids in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
+Four original, ad-free games for little kids in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
 
 ## Contents
 - [[#The games]]
@@ -47,6 +47,15 @@ Three original, ad-free games for little kids in one offline web app for Audrey'
 - Dress: bandanas, sweaters, a ruffle collar and a vest, crowns, bows, flowers, headbands, collars and drag-on stickers.
 - Camera: saves the look to the photo string on the puppy screen.
 
+### Sprinkle Bakery (baking)
+
+- Pick a treat in the bakery shop: cupcakes, cookies, donuts or a layer cake.
+- Mix: drag each ingredient on the recipe card into the bowl, pick a flavor (vanilla, chocolate, strawberry or blueberry), then stir with the whisk until the batter is smooth.
+- Pan: drag the bowl over each cup, mold or spot to fill it. Cookies let her pick a cutter shape first: circle, heart, star or flower.
+- Bake: drag the pan into the oven. The window glows while a timer runs down, the oven dings, and a tap takes the treats out.
+- Decorate: seven frosting colors, five sprinkle shakers (drag over the treat or tap), and six toppings to drag on: cherry, strawberry, heart, star, candle and sugar flower. The sponge wipes sprinkles and toppings off.
+- Camera: saves the treat to the photo string in the shop. Tapping a saved photo brings that treat back to decorate.
+
 ### Built for little hands
 
 - No reading needed, no timers, no wrong answers, no text boxes, no links out.
@@ -81,24 +90,26 @@ Three original, ad-free games for little kids in one offline web app for Audrey'
 ## Grown-up controls
 
 - Each screen has a faint gear in the top-right corner. Hold it for 2 seconds to open the grown-up panel.
-- The panel turns sound effects and music on or off separately, goes back to the game menu, and resets the vet hearts or clears saved salon photos.
+- The panel turns sound effects and music on or off separately, goes back to the game menu, and resets the vet hearts or clears saved salon, puppy or treat photos.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Game menu with two big picture buttons |
+| `index.html` | Game menu with four big picture buttons |
 | `vet.html`, `js/vet.js`, `js/art-animals.js` | Pet vet game and its animal art |
 | `salon.html`, `js/salon.js`, `js/art-girl.js` | Salon game and its character art |
 | `groom.html`, `js/groom.js`, `js/art-groom.js` | Pup Spa and its puppy art |
+| `bake.html`, `js/bake.js`, `js/art-bake.js` | Sprinkle Bakery and its art |
+| `art/bake/` | ChatGPT pictures for Sprinkle Bakery, once made (see the art brief, Part 4) |
 | `js/common.js`, `css/common.css` | Shared drag, sound, effects and layout |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Home-screen install and offline cache |
 
-All art is drawn in code. Nothing is copied from any App Store game.
+All art is drawn in code. Nothing is copied from any App Store game. Sprinkle Bakery also uses a PNG from `art/bake/` in place of a drawn picture whenever that file exists, so the ChatGPT pictures can be added a few at a time.
 
 ## Changing it later
 
-- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v5`) and push to the repository, so the iPad picks up the change the next time it is online.
+- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v6`) and push to the repository, so the iPad picks up the change the next time it is online.
 - Saved hearts and photos live in Safari's storage on the iPad only.
 
 ## Next steps
