@@ -77,23 +77,18 @@
   <div class="corner" id="corner"></div>
 </div>
 <script src="js/common.js"></script>
-<script src="js/art-animals.js"></script>
-<script src="js/art-girl.js"></script>
-<script src="js/art-groom.js"></script>
 <script src="js/art-bake.js"></script>
 <script src="js/art-trip.js"></script>
 <script src="js/art-cookies.js"></script>
 <script>
 (function () {
   var P = window.Play;
-  document.getElementById('vet-art').innerHTML = P.SHADE_DEFS +
-    '<g transform="translate(-20 40) scale(.95)">' + window.Animals.animal('fox', 'happy') + '</g>' +
-    '<g transform="translate(70 120) rotate(-20)"><rect x="-44" y="-17" width="88" height="34" rx="17" fill="#8FE3C4" stroke="#4FBF97" stroke-width="4"/><rect x="-15" y="-13" width="30" height="26" rx="6" fill="#FFFFFF"/></g>';
-  var look = { client: 3, style: 'bun', hair: '#FF5FB0', acc: 'crown', stickers: [{ t: 'star', x: 92, y: 30 }], eyes: '#B48CF2', lips: '#FF3D8B', blush: '#FF8FA8', outfit: 1, neck: 'pearls' };
-  document.getElementById('salon-art').innerHTML = window.Girl.defs() + '<g transform="translate(0 20) scale(.8)">' + window.Girl.girl(look) + '</g>';
+  function pic(href, x, y, w) { return '<image href="art/' + href + '.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" preserveAspectRatio="xMidYMid meet"/>'; }
+  function full(href) { return pic(href, -300, -320, 600); }
+  document.getElementById('vet-art').innerHTML = '<g>' + pic('vet/fox-happy', -290, -320, 580) + pic('vet/bandage-on', 40, 70, 170) + '</g>';
+  document.getElementById('salon-art').innerHTML = '<g>' + full('salon/friend-4') + full('salon/outfit-stars') + full('salon/hair-colors/hair-curly-rainbow') + pic('salon/acc-crown', -102, -344, 204) + '</g>';
+  document.getElementById('groom-art').innerHTML = '<g>' + full('groom/dog-1-happy') + full('groom/outfit-dots') + full('groom/fur-topknot') + full('groom/collar-star') + '</g>';
   P.onTap(document.getElementById('go-vet'), function () { P.sfx.boing(); setTimeout(function () { location.href = 'vet.html'; }, 250); });
-  var pup = { client: 0, style: 'topknot', fur: null, acc: 'bow', stickers: [], outfit: 0, neck: 'pearls', mood: 'happy', shiny: true };
-  document.getElementById('groom-art').innerHTML = '<g transform="translate(0 30) scale(.78)">' + window.Dogs.dog(pup) + '</g>';
   P.onTap(document.getElementById('go-groom'), function () { P.sfx.boing(); setTimeout(function () { location.href = 'groom.html'; }, 250); });
   var B = window.Bake;
   function drawBake() {

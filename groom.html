@@ -25,7 +25,15 @@
     .tray { gap: 10px; padding: 10px; }
   }
   .topbar .icon-btn { width: 64px; height: 64px; }
-  .topbar .icon-btn svg { width: 48px; height: 48px; }
+  .topbar .icon-btn svg { width: 52px; height: 52px; }
+  .swatch.pic svg { width: 52px; height: 52px; }
+  .swatch.wide svg { width: 58px; height: 58px; }
+  .tool svg { width: 128px; height: 128px; }
+  .group-icon svg { width: 46px; height: 46px; }
+  @media (orientation: landscape) {
+    .swatch.pic svg, .swatch.wide svg { width: 46px; height: 46px; }
+    .group-icon svg { width: 40px; height: 40px; }
+  }
   @media (max-width: 700px) and (orientation: portrait) {
     .topbar { gap: 6px; padding: 8px; }
     .topbar .icon-btn { width: 54px; height: 54px; }
@@ -43,7 +51,6 @@
   <div class="tray" id="tray"></div>
 </div>
 <script src="js/common.js"></script>
-<script src="js/art-girl.js"></script>
 <script src="js/art-groom.js"></script>
 <script src="js/groom.js"></script>
 </body>
