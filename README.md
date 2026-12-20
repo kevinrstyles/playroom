@@ -8,7 +8,7 @@ aliases: [Audrey games, Playroom]
 
 # Audrey's Playroom
 
-Two original, ad-free toddler games in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
+Three original, ad-free games for little kids in one offline web app for Audrey's iPad. No ads, no purchases, no accounts, no network calls and no data collection. Everything stays on the iPad.
 
 ## Contents
 - [[#The games]]
@@ -37,6 +37,15 @@ Two original, ad-free toddler games in one offline web app for Audrey's iPad. No
 - Nails: tap a polish to paint every nail, or drag a polish over single nails. Drag the gem onto nails.
 - Dress: outfits, crowns, bows, flowers, headbands and necklaces.
 - Camera: takes a photo with confetti and saves the look to the photo string on the friend screen. Tapping a saved photo brings that look back.
+
+### Pup Spa (puppy grooming salon)
+
+- Pick one of four puppies: cream, apricot, chocolate or spotted.
+- Wash: shampoo, rinse and blow-dry by dragging each tool over the spots.
+- Fur: seven fur styles (neat, top knot, fluffy ears, teddy, lion, curly, braids) and eight fur colors.
+- Paw polish: tap a polish to paint every claw, or drag it over single claws. Drag the gem onto claws.
+- Dress: bandanas, sweaters, a ruffle collar and a vest, crowns, bows, flowers, headbands, collars and drag-on stickers.
+- Camera: saves the look to the photo string on the puppy screen.
 
 ### Built for little hands
 
@@ -81,6 +90,7 @@ Two original, ad-free toddler games in one offline web app for Audrey's iPad. No
 | `index.html` | Game menu with two big picture buttons |
 | `vet.html`, `js/vet.js`, `js/art-animals.js` | Pet vet game and its animal art |
 | `salon.html`, `js/salon.js`, `js/art-girl.js` | Salon game and its character art |
+| `groom.html`, `js/groom.js`, `js/art-groom.js` | Pup Spa and its puppy art |
 | `js/common.js`, `css/common.css` | Shared drag, sound, effects and layout |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Home-screen install and offline cache |
 
@@ -88,7 +98,7 @@ All art is drawn in code. Nothing is copied from any App Store game.
 
 ## Changing it later
 
-- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v3`) and push to the repository, so the iPad picks up the change the next time it is online.
+- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v4`) and push to the repository, so the iPad picks up the change the next time it is online.
 - Saved hearts and photos live in Safari's storage on the iPad only.
 
 ## Next steps

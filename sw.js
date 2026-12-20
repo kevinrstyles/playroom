@@ -1,8 +1,8 @@
 /* Offline cache for Audrey's Playroom. Bump VERSION when any file changes. */
-var VERSION = 'playroom-v2';
+var VERSION = 'playroom-v3';
 var FILES = [
-  './', 'index.html', 'vet.html', 'salon.html', 'manifest.webmanifest',
-  'css/common.css', 'js/common.js', 'js/art-animals.js', 'js/art-girl.js', 'js/vet.js', 'js/salon.js',
+  './', 'index.html', 'vet.html', 'salon.html', 'groom.html', 'manifest.webmanifest',
+  'css/common.css', 'js/common.js', 'js/art-animals.js', 'js/art-girl.js', 'js/art-groom.js', 'js/vet.js', 'js/salon.js', 'js/groom.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 self.addEventListener('install', function (e) {
