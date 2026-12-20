@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#1C2C5E;color-scheme:light only">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#1C2C5E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Santa">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/common.css">
+<title>Santa's Big Night</title>
+<style>
+  html, body { background: #1C2C5E; }
+  .hub { position: fixed; inset: 0; overflow: hidden; background: #1C2C5E; }
+  .hub > svg.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hub .inner {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);
+  }
+  .hub h1 { margin: 0; font-size: 40px; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; letter-spacing: 1px; text-shadow: 0 3px 0 #C81D3A, 0 6px 14px rgba(0, 0, 0, .35); }
+  .cards { display: flex; gap: 3.5vmin; flex-wrap: wrap; justify-content: center; max-width: 96vw; }
+  .card {
+    position: relative; width: min(24vw, 40vh, 250px); height: min(24vw, 40vh, 250px); border-radius: 40px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    animation: toolPulse 2.4s ease-in-out infinite;
+  }
+  .card svg { width: 84%; height: 84%; pointer-events: none; }
+  .card .badge { position: absolute; top: -10px; right: -10px; width: 56px; height: 56px; }
+  .c-workshop { background: #9FE3BE; background-image: linear-gradient(160deg, #E8FFF2 0%, #6FD39C 100%); box-shadow: 0 10px 0 #1E9E5A, 0 18px 30px rgba(0,0,0,.3), inset 0 0 0 6px #FFFFFF; }
+  .c-reindeer { background: #F2D2A9; background-image: linear-gradient(160deg, #FFF3E0 0%, #E6B47A 100%); box-shadow: 0 10px 0 #9A6236, 0 18px 30px rgba(0,0,0,.3), inset 0 0 0 6px #FFFFFF; animation-delay: .4s; }
+  .c-dress { background: #FFB3BE; background-image: linear-gradient(160deg, #FFECEF 0%, #FF7D92 100%); box-shadow: 0 10px 0 #C81D3A, 0 18px 30px rgba(0,0,0,.3), inset 0 0 0 6px #FFFFFF; animation-delay: .8s; }
+  .c-sleigh { background: #A9C8FF; background-image: linear-gradient(160deg, #E6F0FF 0%, #7FA6F0 100%); box-shadow: 0 10px 0 #3A5BB0, 0 18px 30px rgba(0,0,0,.3), inset 0 0 0 6px #FFFFFF; animation-delay: 1.2s; }
+  .c-sneak { background: #CDB8FF; background-image: linear-gradient(160deg, #F1EAFF 0%, #A58BF0 100%); box-shadow: 0 10px 0 #5B3FB0, 0 18px 30px rgba(0,0,0,.3), inset 0 0 0 6px #FFFFFF; animation-delay: 1.6s; }
+  .corner { position: fixed; top: calc(env(safe-area-inset-top) + 12px); right: 14px; }
+  @media (orientation: portrait) {
+    .cards { max-width: 90vw; }
+    .card { width: min(38vw, 21vh, 250px); height: min(38vw, 21vh, 250px); }
+  }
+</style>
+</head>
+<body>
+<div class="hub">
+  <svg class="sky" id="sky" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="inner">
+    <h1>Santa's Big Night</h1>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="corner" id="corner"></div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/art.js"></script>
+<script>
+(function () {
+  var P = window.Play, A = window.Art;
+  var GAMES = [
+    { id: 'workshop', label: 'Elf Workshop', art: 'menu-workshop', draw: function () { return '<g transform="translate(40 180) scale(.55)">' + A.elf('a', true) + '</g><g transform="translate(470 420) scale(.5)">' + A.toy('train', 3, 0) + '</g>'; } },
+    { id: 'reindeer', label: 'Reindeer Stable', art: 'menu-reindeer', draw: function () { return '<g transform="translate(112 120) scale(.78)">' + A.reindeer('maple', 'happy') + '</g>'; } },
+    { id: 'dress', label: 'Dress Santa', art: 'menu-dress', draw: function () { return '<g transform="translate(112 110) scale(.78)">' + A.santa(6, 'wave') + '</g>'; } },
+    { id: 'sleigh', label: 'Sleigh Ride', art: 'menu-sleigh', draw: function () { return '<g transform="translate(0 200) scale(.66)">' + A.sleigh(0) + '</g>'; } },
+    { id: 'sneak', label: 'Shh! Presents', art: 'menu-sneak', draw: function () { return '<g transform="translate(330 140) scale(.62)">' + A.tree(512, 520, 1, true) + '</g><g transform="translate(40 330) scale(.62)">' + A.santa(6, 'tiptoe') + '</g>'; } }
+  ];
+  var done = P.Store.get('done', {});
+  var names = ['bg-menu'].concat(GAMES.map(function (g) { return g.art; }));
+  A.load(names, function () {
+    var sky = document.getElementById('sky');
+    if (sky.getAttribute('data-ready')) return; sky.setAttribute('data-ready', '1');
+    sky.innerHTML = A.DEFS + A.pic('bg-menu', 0, 0, 1536, 1024, function () { return A.room('bg-menu'); }) + '<g>' + A.snowflakes(40, 1536, 700, 11) + '</g>';
+    var cards = document.getElementById('cards');
+    GAMES.forEach(function (g) {
+      var b = P.el('button', 'card c-' + g.id);
+      b.setAttribute('aria-label', g.label);
+      b.innerHTML = '<svg viewBox="0 0 1024 1024">' + A.DEFS + A.pic(g.art, 0, 0, 1024, 1024, g.draw) + '</svg>' +
+        (done[g.id] ? '<svg class="badge" viewBox="0 0 30 30"><path d="' + P.STAR_PATH + '" fill="#FFD23F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/></svg>' : '');
+      P.onTap(b, function () { P.sfx.jingle(); setTimeout(function () { location.href = g.id + '.html'; }, 250); });
+      cards.appendChild(b);
+    });
+  });
+  var extra = [{ label: 'Clear the gold stars on the menu', fn: function () { P.Store.set('done', {}); location.reload(); } }];
+  if (/\/santa\/(index\.html)?$/.test(location.pathname)) extra.push({ label: "Back to Audrey's Playroom", fn: function () { location.href = '../index.html'; } });
+  P.parentCorner(document.getElementById('corner'), extra);
+})();
+</script>
+</body>
+</html>

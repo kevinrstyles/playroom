@@ -35,6 +35,7 @@
   .card.bake { background: #FFE9A8; background-image: linear-gradient(160deg, #FFF8DC 0%, #FFD98A 100%); box-shadow: 0 10px 0 #E0A12E, 0 18px 30px rgba(150, 100, 20, .3), inset 0 0 0 6px #FFFFFF; animation-delay: 1.65s; }
   .card.cookies { background: #FFD9C2; background-image: linear-gradient(160deg, #FFF3EA 0%, #FFC59E 100%); box-shadow: 0 10px 0 #D9824A, 0 18px 30px rgba(150, 80, 30, .3), inset 0 0 0 6px #FFFFFF; animation-delay: 2.75s; }
   .card.trip { background: #BFF3FF; background-image: linear-gradient(160deg, #EAFBFF 0%, #8FE3F0 100%); box-shadow: 0 10px 0 #1F9FB8, 0 18px 30px rgba(20, 110, 130, .3), inset 0 0 0 6px #FFFFFF; animation-delay: 2.2s; }
+  .card.santa { background: #FFB3BE; background-image: linear-gradient(160deg, #FFECEF 0%, #FF7D92 100%); box-shadow: 0 10px 0 #C81D3A, 0 18px 30px rgba(140, 20, 40, .3), inset 0 0 0 6px #FFFFFF; animation-delay: 3.3s; }
   .card img { width: 82%; height: 82%; object-fit: contain; pointer-events: none; }
   .card.salon { background: #FFB8DC; background-image: linear-gradient(160deg, #FFEAF5 0%, #FF9FD0 100%); box-shadow: 0 10px 0 #D9479A, 0 18px 30px rgba(140, 40, 110, .3), inset 0 0 0 6px #FFFFFF; animation-delay: 1.1s; }
   .card svg { width: 82%; height: 82%; }
@@ -64,6 +65,9 @@
     </button>
     <button class="card cookies" id="go-cookies" aria-label="Cookie Cottage">
       <svg id="cookies-art" viewBox="-300 -300 600 600"></svg><span>Cookie Cottage</span>
+    </button>
+    <button class="card santa" id="go-santa" aria-label="Santa's Big Night">
+      <img src="santa/icons/card-santa.png" alt=""><span>Santa's Night</span>
     </button>
   </div>
   <div class="corner" id="corner"></div>
@@ -117,6 +121,7 @@
   drawCookies();
   P.Art.load([CK.path('card-cookies')], drawCookies);
   P.onTap(document.getElementById('go-cookies'), function () { P.sfx.pop(); setTimeout(function () { location.href = 'cookies.html'; }, 250); });
+  P.onTap(document.getElementById('go-santa'), function () { P.sfx.sparkle(); setTimeout(function () { location.href = 'santa/index.html'; }, 250); });
   P.onTap(document.getElementById('go-salon'), function () { P.sfx.sparkle(); setTimeout(function () { location.href = 'salon.html'; }, 250); });
   P.parentCorner(document.getElementById('corner'));
 })();

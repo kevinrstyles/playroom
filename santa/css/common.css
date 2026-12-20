@@ -1,0 +1,212 @@
+/* Shared styles for Santa's Big Night.
+   Colors are hard-coded and the scheme is forced light,
+   so iOS dark mode cannot invert or dim anything. */
+:root { color-scheme: light only; }
+* {
+  box-sizing: border-box;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  overflow: hidden; overscroll-behavior: none;
+  background: #EAF4FF; color: #2B2340;
+  -webkit-text-fill-color: #2B2340;
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+button {
+  font: inherit; color: #2B2340; -webkit-text-fill-color: #2B2340;
+  background: #FFFFFF; border: 0; padding: 0; margin: 0; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+svg { display: block; }
+
+/* App frame: top bar, stage, tray. Portrait puts the tray at the bottom,
+   landscape puts it on the right. */
+.app {
+  position: fixed; inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr;
+  grid-template-areas: "top" "stage" "tray";
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #EAF4FF;
+}
+@media (orientation: landscape) {
+  .app {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr 244px;
+    grid-template-areas: "top top" "stage tray";
+  }
+}
+.topbar {
+  grid-area: top;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; min-height: 84px;
+  background: #D62839;
+  background-image: linear-gradient(90deg, #E8384F 0%, #C81D3A 50%, #1E9E5A 100%);
+  box-shadow: 0 4px 14px rgba(120, 20, 40, .28);
+  position: relative; z-index: 2;
+}
+.topbar .spacer { flex: 1; }
+.stage-wrap { grid-area: stage; position: relative; min-height: 0; overflow: hidden; background: #1C2C5E; }
+.stage-wrap > svg { width: 100%; height: 100%; overflow: visible; }
+.tray {
+  grid-area: tray;
+  display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center;
+  gap: 12px; padding: 12px; min-height: 190px;
+  background: #F4FAFF;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #DCEEFF 100%);
+  box-shadow: 0 -4px 14px rgba(30, 50, 110, .2);
+  position: relative; z-index: 2;
+}
+@media (orientation: landscape) {
+  .tray { min-height: 0; flex-direction: row; background-image: linear-gradient(90deg, #FFFFFF 0%, #DCEEFF 100%); box-shadow: -4px 0 14px rgba(30, 50, 110, .2); }
+}
+
+/* Gold stars that fill in as the child finishes steps */
+.stars { display: flex; gap: 6px; }
+.stars svg { width: 44px; height: 44px; transition: transform .3s; }
+.stars svg.got { transform: scale(1.18); }
+
+/* Big round icon buttons */
+.icon-btn {
+  width: 70px; height: 70px; border-radius: 22px;
+  background: #FFFFFF; background-image: linear-gradient(180deg, #FFFFFF 0%, #EEF6FF 100%);
+  box-shadow: 0 5px 0 #B3263B, 0 8px 14px rgba(90, 20, 40, .25);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 40px; line-height: 1;
+  transition: transform .12s;
+}
+.icon-btn:active, .icon-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #B3263B; }
+.icon-btn.on { background-image: linear-gradient(180deg, #FFF7C2 0%, #FFD84D 100%); box-shadow: 0 5px 0 #E0A100, 0 0 0 4px #FFFFFF, 0 8px 18px rgba(224, 161, 0, .45); }
+.icon-btn svg { width: 54px; height: 54px; pointer-events: none; }
+
+.tool {
+  width: 150px; height: 150px; border-radius: 34px;
+  background: #FFFFFF; background-image: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F1F8FF 60%, #D8EAFF 100%);
+  box-shadow: 0 7px 0 #B3263B, 0 12px 22px rgba(90, 20, 40, .25), inset 0 0 0 4px #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  animation: toolPulse 1.6s ease-in-out infinite;
+}
+.tool svg { width: 120px; height: 120px; pointer-events: none; }
+.tool.small { width: 112px; height: 112px; border-radius: 28px; }
+.tool.small svg { width: 92px; height: 92px; }
+@media (orientation: landscape) {
+  .tool.small { width: 100px; height: 100px; border-radius: 26px; }
+  .tool.small svg { width: 82px; height: 82px; }
+  .tray { gap: 10px; }
+}
+.tool.pop-in { animation: popIn .4s cubic-bezier(.2, 1.6, .5, 1), toolPulse 1.6s ease-in-out .4s infinite; }
+.tool.lifted { opacity: .35; animation: none; }
+.tool.used { opacity: .25; animation: none; }
+@keyframes toolPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+.big-btn {
+  min-width: 170px; height: 120px; border-radius: 34px; padding: 0 18px;
+  background: #FFD84D; background-image: linear-gradient(180deg, #FFF3A6 0%, #FFC93C 100%);
+  box-shadow: 0 7px 0 #D08A00, 0 12px 22px rgba(150, 90, 0, .3), inset 0 0 0 4px #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  animation: toolPulse 1.4s ease-in-out infinite;
+}
+.big-btn svg { width: 96px; height: 96px; pointer-events: none; }
+.big-btn.pressed { transform: translateY(5px); box-shadow: 0 2px 0 #D08A00; animation: none; }
+.big-btn.off { opacity: .45; animation: none; }
+
+.swatch {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 5px solid #FFFFFF; box-shadow: 0 4px 0 #8AA4C8, 0 6px 10px rgba(30, 50, 110, .2), inset 0 -8px 10px rgba(0, 0, 0, .12), inset 0 8px 10px rgba(255, 255, 255, .45);
+  display: inline-flex; align-items: center; justify-content: center;
+  background-color: #FFFFFF;
+}
+.swatch.sel { border-color: #FFD23F; transform: scale(1.14); box-shadow: 0 0 0 4px #FFFFFF, 0 6px 16px rgba(224, 161, 0, .5); }
+.swatch svg { width: 46px; height: 46px; pointer-events: none; }
+.tray .break { flex-basis: 100%; height: 0; }
+
+/* Dragged item that follows the finger */
+.ghost {
+  position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
+  filter: drop-shadow(0 10px 8px rgba(20, 20, 60, .35));
+  will-change: transform;
+}
+.ghost svg { width: 100%; height: 100%; }
+.ghost.returning { transition: transform .25s ease-in; }
+
+/* Hint hand */
+.hint-hand {
+  position: fixed; left: 0; top: 0; width: 90px; height: 90px; z-index: 40; pointer-events: none;
+  opacity: 0; transition: opacity .3s;
+}
+.hint-hand.show { opacity: .95; }
+
+/* Confetti, snow and sparkles */
+.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetti {
+  position: absolute; top: -30px; width: 14px; height: 20px; border-radius: 4px;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); }
+}
+.spark {
+  position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  animation: spark .7s ease-out forwards;
+}
+@keyframes spark {
+  from { transform: translate(0, 0) scale(.4); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(160deg); opacity: 0; }
+}
+.flash { position: fixed; inset: 0; background: #FFFFFF; z-index: 70; pointer-events: none; animation: flash .6s ease-out forwards; }
+@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+
+/* SVG helpers */
+.bounce { animation: bounce .45s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes bounce { 0% { transform: scale(1, 1); } 30% { transform: scale(1.06, .94); } 60% { transform: scale(.97, 1.05); } 100% { transform: scale(1, 1); } }
+.hop { animation: hop .8s ease-in-out 3; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-50px); } }
+.shiver { animation: shiver .18s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes shiver { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+.wobble { animation: wobble 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes wobble { 0%,100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.08); } }
+.pulse-ring { animation: ring 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes ring { 0%,100% { opacity: .3; transform: scale(.9); } 50% { opacity: .85; transform: scale(1.1); } }
+.pop-in { animation: popIn .4s cubic-bezier(.2, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+.fly-away { animation: flyAway .6s ease-in forwards; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes flyAway { to { transform: translate(60px, -160px) rotate(220deg) scale(.2); opacity: 0; } }
+.float-up { animation: floatUp 1.6s ease-out forwards; transform-box: fill-box; }
+@keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-200px); opacity: 0; } }
+.twinkle { animation: twinkle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes twinkle { 0%,100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+.zzz { animation: zzz 2.4s ease-out infinite; transform-box: fill-box; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(40px, -90px) scale(1.2); } }
+.glow-soft { animation: glowSoft 2s ease-in-out infinite; }
+@keyframes glowSoft { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.tap-target { cursor: pointer; }
+
+/* Parent-only corner: hold for 2 seconds */
+.parent-btn {
+  width: 54px; height: 54px; border-radius: 50%; background: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center; opacity: .55; position: relative;
+}
+.parent-btn svg { width: 34px; height: 34px; }
+.parent-btn .hold { position: absolute; inset: -4px; border-radius: 50%; border: 5px solid #1E9E5A; clip-path: inset(0 100% 0 0); }
+.parent-btn.holding .hold { transition: clip-path 2s linear; clip-path: inset(0 0 0 0); }
+.parent-panel {
+  position: fixed; inset: 0; z-index: 80; background: rgba(20, 26, 60, .6);
+  display: none; align-items: center; justify-content: center;
+}
+.parent-panel.open { display: flex; }
+.parent-card {
+  background: #FFFFFF; border-radius: 28px; padding: 26px 30px; min-width: 300px; max-width: 90vw;
+  color: #2B2340; -webkit-text-fill-color: #2B2340; text-align: center;
+}
+.parent-card h2 { margin: 0 0 6px; font-size: 22px; }
+.parent-card p { margin: 0 0 16px; font-size: 15px; color: #5C5875; -webkit-text-fill-color: #5C5875; }
+.parent-card button {
+  display: block; width: 100%; margin: 10px 0; padding: 14px 18px; border-radius: 16px;
+  background: #E6F2FF; font-size: 18px; color: #2B2340; -webkit-text-fill-color: #2B2340;
+}
