@@ -36,7 +36,7 @@
   var OLD_FUR = { '#FFFFFF': 'white', '#EDE6F2': 'white', '#F6E3C0': 'cream', '#F59A55': 'apricot', '#8A5A3A': 'chocolate', '#3A3340': 'silver', '#FF8FC8': 'pink', '#B48CFF': 'purple', '#7FD0FF': 'blue' };
 
   var OUTFITS = ['dots', 'flowers', 'hearts', 'ruffle', 'stars', 'stripes'];
-  var COLLARS = ['bow', 'daisy', 'heart', 'ruffle', 'shell', 'star'];
+  var COLLARS = ['bow', 'daisy', 'heart', 'ruffle', 'shell', 'star', 'pearls', 'tag'];
   var BOWS = ['satin', 'dots', 'pearl', 'star', 'daisy', 'ruby', 'rainbow'];
   var ACCS = ['crown', 'headband', 'clips', 'flower'];
 
@@ -99,7 +99,7 @@
     if (st.acc === 'bow') { st.acc = 'none'; st.bow = 'satin'; }
     if (!st.acc || (st.acc !== 'none' && ACCS.indexOf(st.acc) < 0)) st.acc = 'none';
     if (!st.bow || (st.bow !== 'none' && BOWS.indexOf(st.bow) < 0)) st.bow = 'none';
-    if (st.neck === 'pearls') st.neck = 'shell';
+    if (BOW_PLACES.indexOf(st.bowAt) < 0) st.bowAt = 'pair';
     if (!st.neck || (st.neck !== 'none' && COLLARS.indexOf(st.neck) < 0)) st.neck = 'none';
     if (typeof st.outfit !== 'number' || st.outfit >= OUTFITS.length) st.outfit = -1;
     st.stickers = (st.stickers || []).filter(function (k) { return k && k.u === 1; });
@@ -117,9 +117,14 @@
     }
     return full(name, ' filter="url(#gt-' + tone + ')"');
   }
+  var BOW_PLACES = ['left', 'right', 'centre', 'pair'];
+  /* one bow on the left or right ear, one on top of the head, or a pair (a little smaller) */
   function bows(st) {
     if (!st.bow || st.bow === 'none') return '';
     var at = BOW_AT[st.style] || BOW_DEFAULT, name = st.bow === 'satin' ? 'acc-bow' : 'bow-' + st.bow, s = '';
+    var where = st.bowAt || 'pair', styled = st.style && st.style !== 'neat';
+    if (where === 'centre') return centred(name, 0, pc(styled ? 14 : 20), 29 * 10.24, 0);
+    if (where === 'left' || where === 'right') { var k = where === 'left' ? -1 : 1; return centred(name, k * at[0] * 10.24, pc(at[1]), 29 * 10.24, k * 16); }
     [-1, 1].forEach(function (k) { s += centred(name, k * at[0] * 10.24, pc(at[1]), 24 * 10.24, k * 16); });
     return s;
   }
@@ -183,7 +188,7 @@
 
   window.Dogs = {
     CLIENTS: CLIENTS, STYLES: STYLES, FUR_COLORS: FUR_COLORS, FUR_SWATCH: FUR_SWATCH, OUTFITS: OUTFITS, COLLARS: COLLARS,
-    BOWS: BOWS, ACCS: ACCS, POLISH: POLISH, WASH_SPOTS: WASH_SPOTS, STICKER: STICKER,
+    BOWS: BOWS, BOW_PLACES: BOW_PLACES, ACCS: ACCS, POLISH: POLISH, WASH_SPOTS: WASH_SPOTS, STICKER: STICKER,
     defs: defs, dog: dog, paw: paw, fur: fur, clawCenter: clawCenter, normalize: normalize, toneOf: toneOf, img: img
   };
 })();

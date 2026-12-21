@@ -291,8 +291,8 @@
     { n: 1, hand: 1, style: 'long', shade: 'brunette', eyes: [[323, 333], [452, 333]], mouth: [388, 419], cheeks: [[316, 392], [460, 392]] },
     { n: 2, hand: 2, style: 'pigtails', shade: 'black', eyes: [[323, 335], [453, 335]], mouth: [388, 421], cheeks: [[316, 394], [460, 394]] },
     { n: 3, hand: 3, style: 'curly', shade: 'black', eyes: [[324, 335], [452, 335]], mouth: [388, 423], cheeks: [[316, 395], [460, 395]] },
-    { n: 4, hand: 4, style: 'bob', shade: 'blonde', eyes: [[323, 333], [452, 333]], mouth: [388, 421], cheeks: [[316, 392], [460, 392]] },
-    { n: 5, hand: 1, style: 'ponytail', shade: 'auburn', eyes: [[323, 333], [452, 333]], mouth: [388, 418], cheeks: [[316, 394], [460, 394]] }
+    { n: 4, hand: 4, style: 'ponytail', shade: 'auburn', eyes: [[323, 333], [452, 333]], mouth: [388, 421], cheeks: [[316, 392], [460, 392]] },
+    { n: 5, hand: 1, style: 'bob', shade: 'blonde', eyes: [[323, 333], [452, 333]], mouth: [388, 418], cheeks: [[316, 394], [460, 394]] }
   ];
   /* hair colors: pre-colored pictures where they exist, the silver picture tinted for the rest */
   var SHADES = [
@@ -335,6 +335,32 @@
     { id: 'ruby', file: 'bow-ruby', bow: true },
     { id: 'star', file: 'bow-star', bow: true }
   ];
+  var BOWS = [
+    { id: 'bow', file: 'acc-bow' }, { id: 'daisy', file: 'bow-daisy' }, { id: 'dots', file: 'bow-dots' }, { id: 'pearl', file: 'bow-pearl' },
+    { id: 'rainbow', file: 'bow-rainbow' }, { id: 'ruby', file: 'bow-ruby' }, { id: 'star', file: 'bow-star' }
+  ];
+  var BOW_PLACES = ['left', 'right', 'centre', 'pair'];
+  function bowOf(id) { for (var i = 0; i < BOWS.length; i++) if (BOWS[i].id === id) return BOWS[i]; return null; }
+  function defaultBowAt(style) { return style === 'pigtails' ? 'pair' : 'right'; }
+  /* bows go beside the parting; centre sits on top of the head; a pair is a little smaller */
+  function bowPic(st) {
+    var b = bowOf(st.bow);
+    if (!b) return '';
+    var style = st.style || 'towel', at = st.bowAt || defaultBowAt(style);
+    var spot = style === 'towel' ? [14, 25] : (BOW_SPOT[style] || [16, 22]);
+    if (blondeFive(st)) spot = BOW_SPOT.bob || [16, 22];
+    if (at === 'centre') return place(b.file, [50, style === 'towel' ? 19 : 14, 22, 0]);
+    if (at === 'pair') return place(b.file, [50 - spot[0], spot[1], 18, -16]) + place(b.file, [50 + spot[0], spot[1], 18, 16]);
+    var sign = at === 'left' ? -1 : 1;
+    return place(b.file, [50 + sign * spot[0], spot[1], 22, sign * 16]);
+  }
+  /* looks saved before bows had their own slot kept the bow in the accessory slot */
+  function upgradeLook(st) {
+    var a = accOf(st.acc);
+    if (a.bow) { st.bow = a.id; st.acc = 'none'; if (!st.bowAt) st.bowAt = st.style === 'pigtails' ? 'pair' : 'right'; }
+    if (st.bow === undefined) st.bow = 'none';
+    return st;
+  }
   var ACC_SPOT = {
     crown: { def: [50, 13, 34, 0], bun: [50, 13, 34, 0], towel: [50, 11, 34, 0] },
     headband: { def: [50, 24, 65, 0, 0.8], bun: [50, 25, 65, 0, 0.8], towel: [50, 27, 62, 0, 0.8] },
@@ -393,7 +419,9 @@
   }
 
   function picOf(st) { return PICS[st.client] || PICS[0]; }
-  function baseName(st) { var c = picOf(st); return (st.style ? '' : 'towels/') + 'friend-' + c.n; }
+  /* friend 5 has her own picture with the blonde bob drawn around her glasses */
+  function blondeFive(st) { return picOf(st).n === 5 && st.style === 'bob' && shadeOf(st.hair).id === 'blonde'; }
+  function baseName(st) { var c = picOf(st); if (blondeFive(st)) return 'friend-5-blonde'; return (st.style ? '' : 'towels/') + 'friend-' + c.n; }
   function place(name, spot, extra) {
     var w = spot[2] * PIC / 100, cx = spot[0] * PIC / 100, cy = spot[1] * PIC / 100;
     var tr = '';
@@ -466,7 +494,7 @@
     return s + pic(baseName(st), 0, 0, PIC, PIC, ' clip-path="url(#neck-front)"');
   }
   function hairPic(st) {
-    if (!st.style) return '';
+    if (!st.style || blondeFive(st)) return '';
     var sh = shadeOf(st.hair);
     if (!sh.tint) return pic(hairHref(st.style, sh.id), 0, 0, PIC, PIC);
     var s = pic(hairHref(st.style, sh.id), 0, 0, PIC, PIC, ' filter="url(#tint-' + sh.id + ')"');
@@ -484,6 +512,7 @@
     s += neckPic(st);
     s += hairPic(st);
     s += accessoryPic(st);
+    s += bowPic(st);
     if (!opts.noStickers) (st.stickers || []).forEach(function (t) {
       var x = (t.x - PORTRAIT.x) / k, y = (t.y - PORTRAIT.y) / k;
       s += pic('sticker-' + t.t, x - 34, y - 34, 68, 68);
@@ -561,6 +590,7 @@
     /* picture-based salon (Sparkle Studio) */
     ART: ART, PICS: PICS, SHADES: SHADES, ACCS: ACCS, NECKS: NECKS, PORTRAIT: PORTRAIT, HAND: HAND, NAILS: NAILS,
     pic: pic, picIcon: picIcon, picDefs: picDefs, shadeOf: shadeOf, hairHref: hairHref, layers: layers,
-    photoGirl: photoGirl, headIcon: headIcon, handPic: handPic, handNail: handNail, polishName: polishName
+    photoGirl: photoGirl, headIcon: headIcon, handPic: handPic, handNail: handNail, polishName: polishName,
+    BOWS: BOWS, BOW_PLACES: BOW_PLACES, defaultBowAt: defaultBowAt, upgradeLook: upgradeLook
   };
 })();

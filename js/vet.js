@@ -30,6 +30,8 @@
   function img(name, cx, cy, size, extra) {
     return '<image href="' + ART + name + '.webp" x="' + (cx - size / 2) + '" y="' + (cy - size / 2) + '" width="' + size + '" height="' + size + '"' + (extra || '') + '/>';
   }
+  /* shared buttons from art/ui (home, back, done), cropped a little so they fill the button */
+  function uiIcon(name) { return '<svg viewBox="40 40 304 304"><image href="art/ui/' + name + '.webp" x="0" y="0" width="384" height="384"/></svg>'; }
   var TOOLS = {};
   ['sponge', 'tweezers', 'bandage', 'thermometer', 'medicine', 'scanner', 'cast'].forEach(function (t) { TOOLS[t] = A.iconSvg('tool-' + t); });
   A.preload(['room-waiting', 'room-exam', 'germ', 'thorn', 'scrape', 'sweat-drop', 'fever-popup', 'bandage-on', 'cast-on',
@@ -102,7 +104,7 @@
       scene.appendChild(wrap);
     });
     top.innerHTML = '';
-    var home = P.el('button', 'icon-btn', P.HOUSE); home.setAttribute('aria-label', 'Game menu');
+    var home = P.el('button', 'icon-btn', uiIcon('btn-home')); home.setAttribute('aria-label', 'Game menu');
     P.onTap(home, function () { sfx.tap(); location.href = 'index.html'; });
     top.appendChild(home);
     top.appendChild(P.el('div', 'spacer'));
@@ -271,7 +273,7 @@
 
     // top bar: back button, progress stars, parent corner
     top.innerHTML = '';
-    var back = P.el('button', 'icon-btn', P.BACK); back.setAttribute('aria-label', 'Back to the waiting room');
+    var back = P.el('button', 'icon-btn', uiIcon('btn-back')); back.setAttribute('aria-label', 'Back to the waiting room');
     P.onTap(back, function () { sfx.tap(); showLobby(); });
     top.appendChild(back);
     top.appendChild(P.el('div', 'spacer'));
@@ -395,7 +397,7 @@
     tray.innerHTML = '';
     setTimeout(function () {
       if (mode !== 'exam') return;
-      var next = P.el('button', 'tool pop-in', '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#9BE38E" stroke="#5BBF6A" stroke-width="6"/><path d="M40 62 L54 76 L82 44" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      var next = P.el('button', 'tool pop-in', uiIcon('btn-check'));
       next.setAttribute('aria-label', 'Next patient');
       P.onTap(next, function () { sfx.tap(); showLobby(); });
       tray.appendChild(next);
