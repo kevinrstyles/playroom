@@ -6,6 +6,7 @@
   var svg = document.getElementById('stage');
   var scene = document.getElementById('scene');
   var tray = document.getElementById('tray');
+  P.fitTray(tray);
   var top = document.getElementById('topbar');
   var NS = 'http://www.w3.org/2000/svg';
   var GX = 500, GY = 420;      // where the friend sits
@@ -102,7 +103,7 @@
     var c = G.PICS[i];
     // she arrives with a towel on her head and her white top on; hair and outfit come later
     return { client: i, style: null, hair: c.shade, eyes: null, lips: null, blush: null, stickers: [],
-      outfit: null, acc: 'none', neck: 'none', nails: [null, null, null, null, null], gems: [false, false, false, false, false],
+      outfit: null, acc: 'none', bow: 'none', bowAt: null, neck: 'none', nails: [null, null, null, null, null], gems: [false, false, false, false, false],
       messy: true, shiny: false, wash: [0, 0, 0, 0, 0] };
   }
   var girlG = null, fxG = null;
@@ -145,12 +146,13 @@
     // saved photos
     var looks = P.Store.get('salon.looks', []);
     looks.slice(0, 6).forEach(function (look, i) {
+      look = G.upgradeLook(look);
       var x = 120 + i * 152;
       var ph = g('<g transform="rotate(' + ((i % 2) ? 4 : -4) + ')"><rect x="-8" y="-92" width="16" height="22" rx="3" fill="url(#rosegold)"/><rect x="-64" y="-76" width="128" height="156" rx="8" fill="#FFFFFF" stroke="#EBD3E0" stroke-width="3"/><rect x="-54" y="-66" width="108" height="112" fill="#FFE3F1"/>' + G.headIcon(look, -54, -66, 108, '150 40 476 494').replace('<svg ', '<svg height="112" ').replace(' height="108"', '') + '</g>', 'tap-target', 'translate(' + x + ' 640)');
       ph.addEventListener('pointerdown', function (e) {
         e.preventDefault(); if (mode !== 'lobby') return;
         mode = 'going'; sfx.sparkle();
-        st = JSON.parse(JSON.stringify(look)); st.messy = false; st.wash = [3, 3, 3, 3, 3];
+        st = G.upgradeLook(JSON.parse(JSON.stringify(look))); st.messy = false; st.wash = [3, 3, 3, 3, 3];
         if (st.client >= G.PICS.length) st.client = 0;
         setTimeout(function () { openStudio('dress'); }, 300);
       });
@@ -390,12 +392,37 @@
       var html = '<svg viewBox="150 470 468 300">' + G.pic(OUTFIT_ICONS[o.p], 0, 0, 768, 768) + '</svg>';
       return swatch(html, st.outfit === i, function () { st.outfit = i; changed(); });
     }));
-    group('acc', icon('acc-crown'), G.ACCS.map(function (a) {
+    group('acc', icon('acc-crown'), G.ACCS.filter(function (a) { return !a.bow; }).map(function (a) {
       return swatch(a.file ? icon(a.file, 4) : NONE_ICON, st.acc === a.id, function () { st.acc = a.id; changed(); });
     }));
+    group('bow', icon('acc-bow'), [swatch(NONE_ICON, !st.bow || st.bow === 'none', function () { st.bow = 'none'; changed(); trayRefreshPlaces(); })].concat(G.BOWS.map(function (b) {
+      return swatch(icon(b.file, 4), st.bow === b.id, function () { st.bow = b.id; changed(); trayRefreshPlaces(); });
+    })));
+    placeRow();
     group('neck', icon('neck-heart'), G.NECKS.map(function (n) {
       return swatch(n.file ? icon(n.file, 4) : NONE_ICON, st.neck === n.id, function () { st.neck = n.id; changed(); });
     }));
+  }
+
+  /* where the bow sits: left, right, on top, or a pair. Each button shows her own head with the bow there. */
+  function placeRow() {
+    var at = st.bowAt || G.defaultBowAt(st.style);
+    var row = G.BOW_PLACES.map(function (p) {
+      var look = JSON.parse(JSON.stringify(st));
+      look.bow = st.bow && st.bow !== 'none' ? st.bow : 'bow'; look.bowAt = p; look.acc = 'none'; look.stickers = [];
+      var b = swatch(G.headIcon(look, undefined, undefined, undefined, '110 0 548 548'), at === p, function () {
+        st.bowAt = p; if (!st.bow || st.bow === 'none') st.bow = 'bow'; changed(); trayRefreshPlaces();
+      });
+      b.setAttribute('data-place', p); b.setAttribute('aria-label', 'Bow ' + p);
+      return b;
+    });
+    group('bowAt', icon('acc-bow'), row);
+  }
+  function trayRefreshPlaces() {
+    if (tab !== 'dress') return;
+    var keep = tray.scrollLeft, keepTop = tray.scrollTop;
+    tray.innerHTML = ''; trayDress();
+    tray.scrollLeft = keep; tray.scrollTop = keepTop;
   }
 
   /* ---------- Photo ---------- */

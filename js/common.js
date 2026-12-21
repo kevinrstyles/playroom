@@ -446,10 +446,27 @@
     '<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FBFF"/><stop offset=".5" stop-color="#DCEFFA"/><stop offset="1" stop-color="#C8E2F3"/></linearGradient>' +
     '</defs>';
 
+  /* fitTray(tray): opt-in. When a tray's buttons don't fit its height (a busy dress-up tray on an iPad
+     mini in landscape), step the swatch size down through the --sw variable until they do. */
+  function fitTray(tray) {
+    var sizes = [56, 52, 48, 44, 40], busyFit = false;
+    function fit() {
+      busyFit = false;
+      for (var i = 0; i < sizes.length; i++) {
+        tray.style.setProperty('--sw', sizes[i] + 'px');
+        if (tray.scrollHeight <= tray.clientHeight + 1 && tray.scrollWidth <= tray.clientWidth + 1) return;
+      }
+    }
+    function later() { if (busyFit) return; busyFit = true; (window.requestAnimationFrame || setTimeout)(fit); }
+    if (window.MutationObserver) new MutationObserver(later).observe(tray, { childList: true });
+    window.addEventListener('resize', later);
+    later();
+  }
+
   window.Play = {
     Store: Store, Sound: Sound, Music: Music, sfx: sfx, confetti: confetti, burst: burst, flash: flash,
     svgPoint: svgPoint, clientPoint: clientPoint, makeDraggable: makeDraggable, onTap: onTap,
     hint: hint, clearHint: clearHint, Art: Art, parentCorner: parentCorner, rand: rand, shuffle: shuffle, el: el,
-    STAR_PATH: STAR_PATH, SHADE_DEFS: SHADE_DEFS, HOUSE: HOUSE, BACK: BACK, PARTY: PARTY
+    STAR_PATH: STAR_PATH, SHADE_DEFS: SHADE_DEFS, HOUSE: HOUSE, BACK: BACK, PARTY: PARTY, fitTray: fitTray
   };
 })();

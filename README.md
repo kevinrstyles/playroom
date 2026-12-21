@@ -136,13 +136,15 @@ Eight original, ad-free games for little kids in one offline web app for Audrey'
 | `movie/` | Movie Night Maker: its own page, code, drawn art, art brief and `movie/art/` for its ChatGPT pictures |
 | `js/common.js`, `css/common.css` | Shared drag, sound, effects and layout |
 | `art/vet`, `art/salon`, `art/groom` | The ChatGPT pictures, shrunk to WebP (about 11 MB) |
+| `art/ui` | Shared home, back and done buttons |
+| `docs/art-v1-screens/` | Screenshots and combination sheets from the art integration (not part of the app) |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Home-screen install and offline cache |
 
 Paws & Patches, Sparkle Studio and Pup Spa use the ChatGPT pictures in `art/vet`, `art/salon` and `art/groom`; the full-size originals are in the `playroom-art-v1` release, and sparkles, makeup strokes and confetti are still drawn in code. The first launch on Wi-Fi downloads every picture, so those games then work offline. The other games are drawn in code. Sprinkle Bakery also uses a PNG from `art/bake/` in place of a drawn picture whenever that file exists, so the ChatGPT pictures can be added a few at a time. Nothing is copied from any App Store game.
 
 ## Changing it later
 
-- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v11`) and push to the repository, so the iPad picks up the change the next time it is online.
+- After editing any file, raise `VERSION` in `sw.js` (for example `playroom-v12`) and push to the repository, so the iPad picks up the change the next time it is online.
 - Saved hearts and photos live in Safari's storage on the iPad only.
 
 ## Next steps

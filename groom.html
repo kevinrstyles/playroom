@@ -19,10 +19,10 @@
 <style>
   @media (orientation: landscape) {
     .app { grid-template-columns: 1fr 300px; }
-    .swatch { width: 56px; height: 56px; border-width: 4px; }
-    .swatch svg { width: 40px; height: 40px; }
-    .group-icon { width: 40px; height: 40px; }
-    .tray { gap: 10px; padding: 10px; }
+    .swatch { width: var(--sw, 56px); height: var(--sw, 56px); border-width: 4px; }
+    .swatch svg { width: calc(var(--sw, 56px) - 16px); height: calc(var(--sw, 56px) - 16px); }
+    .group-icon { width: calc(var(--sw, 56px) - 16px); height: calc(var(--sw, 56px) - 16px); }
+    .tray { gap: calc(var(--sw, 56px) * .18); padding: 10px; }
   }
   .topbar .icon-btn { width: 64px; height: 64px; }
   .topbar .icon-btn svg { width: 52px; height: 52px; }
@@ -31,8 +31,8 @@
   .tool svg { width: 128px; height: 128px; }
   .group-icon svg { width: 46px; height: 46px; }
   @media (orientation: landscape) {
-    .swatch.pic svg, .swatch.wide svg { width: 46px; height: 46px; }
-    .group-icon svg { width: 40px; height: 40px; }
+    .swatch.pic svg, .swatch.wide svg { width: calc(var(--sw, 56px) - 10px); height: calc(var(--sw, 56px) - 10px); }
+    .group-icon svg { width: calc(var(--sw, 56px) - 16px); height: calc(var(--sw, 56px) - 16px); }
   }
   @media (max-width: 700px) and (orientation: portrait) {
     .topbar { gap: 6px; padding: 8px; }

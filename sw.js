@@ -1,5 +1,5 @@
 /* Offline cache for Audrey's Playroom. Bump VERSION when any file changes. */
-var VERSION = 'playroom-v10';
+var VERSION = 'playroom-v11';
 var FILES = [
   './', 'index.html', 'vet.html', 'salon.html', 'groom.html', 'bake.html', 'trip.html', 'manifest.webmanifest',
   'css/common.css', 'js/common.js', 'js/art-animals.js', 'js/art-girl.js', 'js/art-groom.js', 'js/vet.js', 'js/salon.js', 'js/groom.js', 'js/art-bake.js', 'js/bake.js',
@@ -28,9 +28,11 @@ var ART = [
   'art/groom/collar-bow.webp',
   'art/groom/collar-daisy.webp',
   'art/groom/collar-heart.webp',
+  'art/groom/collar-pearls.webp',
   'art/groom/collar-ruffle.webp',
   'art/groom/collar-shell.webp',
   'art/groom/collar-star.webp',
+  'art/groom/collar-tag.webp',
   'art/groom/dog-1-happy.webp',
   'art/groom/dog-1.webp',
   'art/groom/dog-2-happy.webp',
@@ -135,6 +137,7 @@ var ART = [
   'art/salon/friend-2.webp',
   'art/salon/friend-3.webp',
   'art/salon/friend-4.webp',
+  'art/salon/friend-5-blonde.webp',
   'art/salon/friend-5.webp',
   'art/salon/hair-bob.webp',
   'art/salon/hair-bun.webp',
@@ -255,6 +258,9 @@ var ART = [
   'art/salon/towels/friend-4.webp',
   'art/salon/towels/friend-5.webp',
   'art/salon/water-drops.webp',
+  'art/ui/btn-back.webp',
+  'art/ui/btn-check.webp',
+  'art/ui/btn-home.webp',
   'art/vet/bandage-on.webp',
   'art/vet/bear-eating.webp',
   'art/vet/bear-happy.webp',

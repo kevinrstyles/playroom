@@ -7,9 +7,22 @@
   var svg = document.getElementById('stage');
   var scene = document.getElementById('scene');
   var tray = document.getElementById('tray');
+  P.fitTray(tray);
   var top = document.getElementById('topbar');
   var NS = 'http://www.w3.org/2000/svg';
   var A = 'art/groom/';
+  /* warm the pictures for what comes next (only the current pup's), so swapping layers doesn't flash */
+  var warmed = {};
+  function warm(names) {
+    if (typeof Image === 'undefined') return;
+    names.forEach(function (n) { if (warmed[n]) return; warmed[n] = true; var im = new Image(); im.src = A + n + '.webp'; });
+  }
+  function warmPup(i) {
+    var n = i + 1, list = ['dog-' + n, 'dog-' + n + '-happy', 'paw-' + n, 'messy-bits', 'foam', 'water-drops'];
+    D.STYLES.forEach(function (s) { if (s !== 'neat') list.push('fur-' + s); });
+    warm(list);
+  }
+  warm(['room-lobby', 'room-mirror', 'room-nails']);
 
   // The pup's 1024-unit canvas is drawn DS times its size, centred on (GX, GY).
   var GX = 500, GY = 408, DS = 0.6;
@@ -101,7 +114,7 @@
     P.Music.setLevel(n >= 3 ? 3 : n >= 2 ? 2 : 1);
   }
   function freshState(i) {
-    return { client: i, style: D.CLIENTS[i].style, fur: null, stickers: [], outfit: -1, acc: 'none', bow: 'none', neck: 'none',
+    return { client: i, style: D.CLIENTS[i].style, fur: null, stickers: [], outfit: -1, acc: 'none', bow: 'none', bowAt: 'pair', neck: 'none',
       nails: [null, null, null, null], gems: [false, false, false, false], messy: true, shiny: false, wash: [0, 0, 0, 0, 0], mood: '' };
   }
   var dogG = null, fxG = null;
@@ -144,6 +157,7 @@
       wrap.addEventListener('pointerdown', function (e) {
         e.preventDefault(); if (mode !== 'lobby') return;
         mode = 'going'; sfx.boing(); face.inner.setAttribute('class', 'hop');
+        warmPup(i);
         setTimeout(function () { st = freshState(i); doneSteps = {}; openStudio('wash'); }, 650);
       });
       scene.appendChild(wrap);
@@ -377,8 +391,17 @@
       return swatch(layerIcon('collar-' + n, COLLAR_VB), st.neck === n, function () { st.neck = n; changed(); }, false, 'wide');
     })));
     group('bow', pic('acc-bow', 512), [swatch(NONE_ICON, st.bow === 'none', function () { st.bow = 'none'; changed(); })].concat(D.BOWS.map(function (b) {
-      return swatch(pic(b === 'satin' ? 'acc-bow' : 'bow-' + b, 512), st.bow === b, function () { st.bow = b; changed(); }, false, 'pic');
+      return swatch(pic(b === 'satin' ? 'acc-bow' : 'bow-' + b, 512), st.bow === b, function () { st.bow = b; changed(); refreshDress(); }, false, 'pic');
     })));
+    var at = st.bowAt || 'pair';
+    group('bowAt', pic('acc-bow', 512), D.BOW_PLACES.map(function (w) {
+      var look = { client: st.client, style: st.style, fur: st.fur, outfit: -1, neck: 'none', bow: st.bow && st.bow !== 'none' ? st.bow : 'satin', bowAt: w, acc: 'none', stickers: [], mood: '' };
+      var b = swatch(svgIcon(D.dog(look, { noWash: true }), HEAD_VB), at === w, function () {
+        st.bowAt = w; if (!st.bow || st.bow === 'none') st.bow = 'satin'; changed(); refreshDress();
+      }, false, 'pic');
+      b.setAttribute('aria-label', 'Bow ' + w);
+      return b;
+    }));
     group('acc', pic('acc-crown', 512), [swatch(NONE_ICON, st.acc === 'none', function () { st.acc = 'none'; changed(); })].concat(D.ACCS.map(function (a) {
       return swatch(pic(ACC_ICON[a], 512), st.acc === a, function () { st.acc = a; changed(); }, false, 'pic');
     })));
@@ -402,6 +425,13 @@
     var wipe = P.el('button', 'swatch pic', TOOLS.sponge); tray.appendChild(wipe);
     wipe.setAttribute('data-grp', 'wipe');
     P.onTap(wipe, function () { st.stickers = []; sfx.whoosh(); drawDog(true); });
+  }
+  /* redraw the dress tray so the bow-place buttons show the bow just picked */
+  function refreshDress() {
+    if (tab !== 'dress') return;
+    var keep = tray.scrollLeft, keepTop = tray.scrollTop;
+    tray.innerHTML = ''; trayDress();
+    tray.scrollLeft = keep; tray.scrollTop = keepTop;
   }
   // where a tapped sticker lands, in the pup's frame: ears, top of the head and shoulders (not the face)
   var TAP_SPOTS = [[-330, -120], [330, -120], [-200, 330], [200, 330], [-150, -330], [150, -330], [0, 420]];
