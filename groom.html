@@ -18,7 +18,8 @@
 <title>Pup Spa</title>
 <style>
   @media (orientation: landscape) {
-    .app { grid-template-columns: 1fr 300px; }
+    .app { grid-template-columns: 1fr 300px; grid-template-rows: auto minmax(0, 1fr); }
+    .tray { overflow: hidden; }
     .swatch { width: var(--sw, 56px); height: var(--sw, 56px); border-width: 4px; }
     .swatch svg { width: calc(var(--sw, 56px) - 16px); height: calc(var(--sw, 56px) - 16px); }
     .group-icon { width: calc(var(--sw, 56px) - 16px); height: calc(var(--sw, 56px) - 16px); }
