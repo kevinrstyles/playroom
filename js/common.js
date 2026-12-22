@@ -454,7 +454,8 @@
       busyFit = false;
       for (var i = 0; i < sizes.length; i++) {
         tray.style.setProperty('--sw', sizes[i] + 'px');
-        if (tray.scrollHeight <= tray.clientHeight + 1 && tray.scrollWidth <= tray.clientWidth + 1) return;
+        var r = tray.getBoundingClientRect();
+        if (tray.scrollHeight <= tray.clientHeight + 1 && tray.scrollWidth <= tray.clientWidth + 1 && r.bottom <= window.innerHeight + 1) return;
       }
     }
     function later() { if (busyFit) return; busyFit = true; (window.requestAnimationFrame || setTimeout)(fit); }
